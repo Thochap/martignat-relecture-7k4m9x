@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Kit de dernière relecture — Martignat, notre village, notre histoire</title>
+<style>
+  :root {
+    --navy: #2f5496;
+    --navy-dark: #1f3b6e;
+    --olive: #7a7938;
+    --anis: #c7cb13;
+    --bg: #f6f5f0;
+    --card: #ffffff;
+    --ink: #1e2430;
+    --muted: #5a6374;
+    --border: #e2e0d8;
+    --p1: #c0392b;
+    --p1-bg: #fdf2f2;
+    --p1-bd: #f5c6c2;
+    --p2: #c96f13;
+    --p2-bg: #fef7ee;
+    --p2-bd: #f5d8b4;
+    --p3: #2e7d57;
+    --p3-bg: #f1f9f4;
+    --p3-bd: #bfe3cf;
+    --radius: 12px;
+    --shadow: 0 2px 10px rgba(25, 36, 58, 0.06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+  }
+
+  /* Access Gate */
+  #authGate {
+    position: fixed; inset: 0; z-index: 9999;
+    background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy) 65%, #3d67ad 100%);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  .auth-box {
+    background: #fff; border-radius: 16px; max-width: 430px; width: 100%;
+    padding: 32px 28px; box-shadow: 0 18px 48px rgba(0,0,0,0.28); text-align: center;
+    border-top: 5px solid var(--anis);
+  }
+  .auth-box h2 { margin: 0 0 8px; color: var(--navy-dark); font-size: 1.35rem; }
+  .auth-box p { margin: 0 0 20px; color: var(--muted); font-size: 0.9rem; }
+  .auth-box input {
+    width: 100%; padding: 11px 14px; font-size: 1rem; border: 1.5px solid #cfd4dc;
+    border-radius: 10px; margin-bottom: 12px; text-align: center; letter-spacing: 0.04em;
+  }
+  .auth-box input:focus { outline: none; border-color: var(--navy); }
+  .auth-box button {
+    width: 100%; padding: 11px 16px; font-size: 0.98rem; font-weight: 700;
+    background: var(--navy); color: #fff; border: none; border-radius: 10px; cursor: pointer;
+  }
+  .auth-box button:hover { background: var(--navy-dark); }
+  .auth-err { color: var(--p1); font-size: 0.85rem; margin-top: 8px; min-height: 20px; font-weight: 600; }
+
+  header {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 70%, #3d67ad 100%);
+    color: #fff; padding: 26px 24px 22px; border-bottom: 4px solid var(--anis);
+  }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+  .header-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px;
+  }
+  header h1 { margin: 0 0 6px; font-size: 1.65rem; font-weight: 700; letter-spacing: -0.01em; }
+  header p.sub { margin: 0; opacity: 0.92; font-size: 0.95rem; max-width: 720px; }
+  .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .badge-stratec {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+    padding: 7px 13px; border-radius: 999px; font-size: 0.82rem; color: #fff; text-decoration: none;
+    white-space: nowrap; font-weight: 600;
+  }
+  .badge-stratec:hover { background: rgba(255,255,255,0.25); }
+  .zip-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--anis); color: #1c2410; padding: 7px 14px; border-radius: 999px;
+    font-size: 0.83rem; font-weight: 800; text-decoration: none; white-space: nowrap;
+  }
+  .zip-btn:hover { filter: brightness(0.95); }
+
+  /* Welcome banner */
+  .welcome {
+    background: #fff; border-left: 5px solid var(--navy); border-radius: var(--radius);
+    padding: 16px 20px; margin: 20px auto 16px; box-shadow: var(--shadow); font-size: 0.93rem;
+  }
+  .welcome strong { color: var(--navy-dark); }
+  .welcome p { margin: 0 0 8px; }
+  .welcome p:last-child { margin-bottom: 0; }
+
+  /* KPI cards */
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px; margin-bottom: 18px;
+  }
+  .kpi {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; box-shadow: var(--shadow); cursor: pointer; transition: transform .12s, border-color .12s;
+  }
+  .kpi:hover { transform: translateY(-1px); border-color: var(--navy); }
+  .kpi .k-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+  .kpi .k-num { font-size: 1.5rem; font-weight: 800; margin: 4px 0 2px; }
+  .kpi .k-sub { font-size: 0.8rem; color: var(--muted); }
+  .kpi.p1 { border-top: 4px solid var(--p1); } .kpi.p1 .k-label { color: var(--p1); }
+  .kpi.p2 { border-top: 4px solid var(--p2); } .kpi.p2 .k-label { color: var(--p2); }
+  .kpi.p3 { border-top: 4px solid var(--p3); } .kpi.p3 .k-label { color: var(--p3); }
+  .kpi.prog { border-top: 4px solid var(--navy); } .kpi.prog .k-label { color: var(--navy); }
+  .progress-bar { height: 7px; background: #e8ecf2; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; background: var(--navy); width: 0%; transition: width .25s; }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px;
+    border-bottom: 2px solid var(--border); padding-bottom: 10px;
+  }
+  .tab-btn {
+    border: 1px solid var(--border); background: #fff; color: var(--ink);
+    padding: 9px 15px; border-radius: 9px; font-size: 0.9rem; font-weight: 600;
+    cursor: pointer; transition: all .15s;
+  }
+  .tab-btn:hover { border-color: var(--navy); color: var(--navy); }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+  /* Toolbar */
+  .toolbar {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px 16px; margin-bottom: 18px; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 11px;
+  }
+  .toolbar-row {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between;
+  }
+  .filter-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .pill {
+    border: 1px solid var(--border); background: #faf9f6; color: var(--ink);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+    cursor: pointer; transition: all .12s;
+  }
+  .pill:hover { border-color: var(--navy); }
+  .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .pill.p1.active { background: var(--p1); border-color: var(--p1); }
+  .pill.p2.active { background: var(--p2); border-color: var(--p2); }
+  .pill.p3.active { background: var(--p3); border-color: var(--p3); }
+
+  input[type="search"], select {
+    padding: 7px 12px; border: 1px solid #cfd4dc; border-radius: 8px;
+    font-size: 0.87rem; background: #fff; color: var(--ink);
+  }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  .action-btn {
+    padding: 6px 11px; border-radius: 8px; border: 1px solid #cfd4dc;
+    background: #fff; color: var(--ink); font-size: 0.81rem; font-weight: 600; cursor: pointer;
+  }
+  .action-btn:hover { background: #eef3fa; border-color: var(--navy); }
+
+  /* Group headers */
+  .group-header {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    margin: 20px 0 10px; padding: 10px 14px; border-radius: 10px;
+    font-weight: 700; font-size: 0.98rem;
+  }
+  .group-header.p1 { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-bd); }
+  .group-header.p2 { background: var(--p2-bg); color: var(--p2); border: 1px solid var(--p2-bd); }
+  .group-header.p3 { background: var(--p3-bg); color: var(--p3); border: 1px solid var(--p3-bd); }
+  .group-header.page-hdr { background: #e9eff8; color: var(--navy-dark); border: 1px solid #c6d6ee; }
+
+  /* Cards */
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 18px; margin-bottom: 11px; box-shadow: var(--shadow);
+    border-left: 5px solid var(--border); transition: opacity .15s;
+  }
+  .card.prio-1 { border-left-color: var(--p1); }
+  .card.prio-2 { border-left-color: var(--p2); }
+  .card.prio-3 { border-left-color: var(--p3); }
+  .card.status-done { background: #f6faf7; opacity: 0.78; }
+  .card.status-skip { background: #f5f5f3; opacity: 0.65; }
+
+  .card-top {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px;
+    margin-bottom: 8px;
+  }
+  .card-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 700; }
+  .tag-page { background: var(--navy); color: #fff; }
+  .tag-p1 { background: var(--p1-bg); color: var(--p1); border: 1px solid var(--p1-bd); }
+  .tag-p2 { background: var(--p2-bg); color: var(--p2); border: 1px solid var(--p2-bd); }
+  .tag-p3 { background: var(--p3-bg); color: var(--p3); border: 1px solid var(--p3-bd); }
+  .tag-cat { background: #eef1f6; color: #394457; }
+  .tag-chap { background: #f4f3ec; color: #5c5a44; font-weight: 600; }
+  .tag-src { background: #f1eef9; color: #5b4594; font-weight: 600; }
+  .editor-mode .tag-src { display: none; }
+
+  .card-title { font-size: 1rem; font-weight: 700; margin: 4px 0 8px; color: var(--ink); }
+  .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0; }
+  @media (max-width: 720px) { .diff-grid { grid-template-columns: 1fr; } }
+  .diff-box { padding: 9px 12px; border-radius: 8px; font-size: 0.88rem; }
+  .diff-before { background: #fdf6f5; border: 1px solid #f2d7d5; }
+  .diff-after { background: #f3faf5; border: 1px solid #cde8d5; }
+  .diff-label {
+    font-size: 0.71rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+    margin-bottom: 4px; display: block;
+  }
+  .diff-before .diff-label { color: #a93226; }
+  .diff-after .diff-label { color: #1e7e4f; }
+  .card-note { font-size: 0.84rem; color: var(--muted); margin-top: 6px; }
+
+  /* Inline targeted crop preview */
+  .crop-box {
+    margin-top: 10px; background: #faf9f6; border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 10px; display: inline-block; max-width: 100%;
+  }
+  .crop-box img {
+    max-width: 100%; max-height: 175px; border-radius: 5px; display: block; cursor: zoom-in;
+    border: 1px solid #dcdad0;
+  }
+  .crop-cap { font-size: 0.76rem; color: var(--muted); margin-top: 5px; }
+
+  .card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; align-items: center; }
+  .img-chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #eef4fc; border: 1px solid #bfd5f2; color: var(--navy-dark);
+    padding: 5px 11px; border-radius: 8px; font-size: 0.81rem; font-weight: 600;
+    text-decoration: none; cursor: pointer;
+  }
+  .img-chip:hover { background: #dce9fa; }
+
+  .status-btns { display: flex; gap: 4px; flex-shrink: 0; }
+  .st-btn {
+    padding: 4px 9px; font-size: 0.76rem; font-weight: 600; border-radius: 6px;
+    border: 1px solid #d4d8df; background: #fff; color: var(--muted); cursor: pointer;
+  }
+  .st-btn.active-todo { background: #eef1f6; color: var(--ink); border-color: #aeb6c4; }
+  .st-btn.active-done { background: #1e8449; color: #fff; border-color: #1e8449; }
+  .st-btn.active-skip { background: #6c757d; color: #fff; border-color: #6c757d; }
+
+  /* Before/After Gallery */
+  .ba-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 18px 20px; margin-bottom: 18px; box-shadow: var(--shadow);
+  }
+  .ba-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+    margin-bottom: 10px;
+  }
+  .ba-head h3 { margin: 0; font-size: 1.05rem; color: var(--navy-dark); }
+  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+  @media (max-width: 780px) { .ba-grid { grid-template-columns: 1fr; } }
+  .ba-pane {
+    border: 1px solid var(--border); border-radius: 10px; overflow: hidden; background: #f3f2ec;
+    display: flex; flex-direction: column;
+  }
+  .ba-pane-hdr {
+    padding: 6px 12px; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .ba-pane.before .ba-pane-hdr { background: #fbeae8; color: #9c2b23; }
+  .ba-pane.after .ba-pane-hdr { background: #e6f6ec; color: #1b6e42; }
+  .ba-img-wrap {
+    height: 270px; display: flex; align-items: center; justify-content: center; padding: 12px;
+  }
+  .ba-img-wrap.dark { background: var(--navy); }
+  .ba-img-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; cursor: zoom-in; border-radius: 4px; }
+  .dl-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--navy); color: #fff; padding: 7px 14px; border-radius: 8px;
+    font-size: 0.84rem; font-weight: 700; text-decoration: none;
+  }
+  .dl-btn:hover { background: var(--navy-dark); }
+
+  /* Quick-wins table */
+  .qw-card {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px 18px; margin-bottom: 12px; box-shadow: var(--shadow);
+    border-left: 5px solid var(--navy);
+  }
+  .qw-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .qw-pair {
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0;
+  }
+  .code-pill {
+    background: #f1f3f7; border: 1px solid #d4dae4; padding: 4px 10px; border-radius: 6px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88rem; font-weight: 700;
+  }
+  .copy-btn {
+    padding: 3px 9px; font-size: 0.76rem; font-weight: 600; border-radius: 6px;
+    border: 1px solid #bfd5f2; background: #eef4fc; color: var(--navy-dark); cursor: pointer;
+  }
+  .copy-btn:hover { background: #dce9fa; }
+
+  /* Info panels & Lightbox */
+  .info-panel {
+    background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 22px 24px; box-shadow: var(--shadow); margin-bottom: 16px;
+  }
+  .info-panel h2 { margin-top: 0; color: var(--navy-dark); font-size: 1.22rem; }
+  .info-panel h3 { color: var(--navy); font-size: 1.02rem; margin-top: 18px; }
+  .info-panel ul, .info-panel ol { padding-left: 20px; }
+  .info-panel li { margin-bottom: 6px; }
+  .callout {
+    background: #f2f6fc; border-left: 4px solid var(--navy); padding: 12px 16px;
+    border-radius: 8px; margin: 14px 0; font-size: 0.91rem;
+  }
+  .next-banner {
+    background: #fff; border: 1px dashed var(--navy); border-radius: var(--radius);
+    padding: 14px 18px; margin-top: 16px; display: flex; flex-wrap: wrap;
+    align-items: center; justify-content: space-between; gap: 12px; font-size: 0.9rem;
+  }
+  #lightbox {
+    position: fixed; inset: 0; z-index: 10000; background: rgba(15, 22, 36, 0.88);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+  }
+  #lightbox img { max-width: 94vw; max-height: 84vh; border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.45); background: #fff; }
+  #lightbox p { color: #fff; margin: 12px 0 0; font-size: 0.9rem; text-align: center; }
+
+  .hidden { display: none !important; }
+  .empty {
+    text-align: center; padding: 40px 20px; color: var(--muted); background: #fff;
+    border-radius: var(--radius); border: 1px dashed var(--border);
+  }
+  footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding: 26px 16px 40px; }
+
+  @media print {
+    body { background: #fff; }
+    #authGate, .toolbar, .tabs, .status-btns, .action-btn, .zip-btn, .next-banner { display: none !important; }
+    .card, .ba-card { break-inside: avoid; box-shadow: none; }
+    header { background: #2f5496 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body class="editor-mode">
+
+<!-- Discreet client-side password gate -->
+<div id="authGate">
+  <div class="auth-box">
+    <h2>🔒 Accès espace relecture</h2>
+    <p><em>Martignat, notre village, notre histoire</em><br>Document de travail privé avant impression.</p>
+    <input type="password" id="pwInput" placeholder="Code d’accès" onkeydown="if(event.key==='Enter') checkPw()">
+    <button onclick="checkPw()">Ouvrir le guide de relecture</button>
+    <div class="auth-err" id="pwErr"></div>
+  </div>
+</div>
+
+<!-- Image lightbox -->
+<div id="lightbox" class="hidden" onclick="closeLightbox()">
+  <img id="lbImg" src="" alt="">
+  <p id="lbCap"></p>
+</div>
+
+<header>
+  <div class="container">
+    <div class="header-top">
+      <div>
+        <h1>Kit de dernière relecture — <em>Martignat, notre village, notre histoire</em></h1>
+        <p class="sub">Synthèse priorisée (142 pages), images retouchées en 300 DPI et guide d’export Microsoft Publisher.</p>
+      </div>
+      <div class="header-actions">
+        <a class="zip-btn" href="images_retouchees_martignat.zip" download>📦 Tout télécharger (.zip — 13 visuels 300 DPI)</a>
+        <a class="badge-stratec" href="https://www.stratec.fr/shop/content/6-preparez-vos-fichiers" target="_blank" rel="noopener">
+          🖨️ Consignes STRATEC ↗
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <section class="welcome">
+    <p><strong>Bravo pour ce très beau travail de mémoire locale :</strong> l’ouvrage est richement sourcé, vivant et particulièrement bien rythmé — notamment vos doubles pages comparatives d’archives (p. 96–101 et p. 126–133) qui tombent parfaitement face à face.</p>
+    <p><strong>Une aide à la carte, sans pression :</strong> ce dossier a été établi en intégrant les <strong>recommandations de votre imprimeur STRATEC</strong> (<em>stratec.fr/shop/content/6-preparez-vos-fichiers</em>). Par défaut, seuls les <strong>35 points Priorité 1 (Indispensable)</strong> s’affichent ci-dessous afin d’aller droit à l’essentiel. Les niveaux <strong>Priorité 2 (Recommandé)</strong> et <strong>Priorité 3 (Optionnel)</strong> sont accessibles en un clic si vous avez le temps — <em>on peut tout à fait s’arrêter à la Priorité 1 sans nuire à la qualité du livre !</em></p>
+  </section>
+
+  <section class="kpis">
+    <div class="kpi p1" onclick="quickFilterPrio(1)">
+      <div class="k-label">🔴 Priorité 1 — Indispensable</div>
+      <div class="k-num">35 points</div>
+      <div class="k-sub">Affiché par défaut (STRATEC & coquilles majeures)</div>
+    </div>
+    <div class="kpi p2" onclick="quickFilterPrio(2)">
+      <div class="k-label">🟠 Priorité 2 — Recommandé</div>
+      <div class="k-num">68 points</div>
+      <div class="k-sub">Cohérence, grammaire & confort reliure</div>
+    </div>
+    <div class="kpi p3" onclick="quickFilterPrio(3)">
+      <div class="k-label">🟢 Priorité 3 — Optionnel</div>
+      <div class="k-num">43 points</div>
+      <div class="k-sub">Finitions typo & style (100 % facultatif)</div>
+    </div>
+    <div class="kpi prog" onclick="quickFilterPrio(1)">
+      <div class="k-label">✅ Avancement Priorité 1</div>
+      <div class="k-num" id="progText">0 / 35</div>
+      <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+      <div class="k-sub" id="progSub">Sauvegardé automatiquement (exportable)</div>
+    </div>
+  </section>
+
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="priority" onclick="switchTab('priority')">🔴 Par priorité</button>
+    <button class="tab-btn" data-tab="pages" onclick="switchTab('pages')">📖 Page par page (1 → 142)</button>
+    <button class="tab-btn" data-tab="quickwins" onclick="switchTab('quickwins')">⚡ Gains rapides (10 min)</button>
+    <button class="tab-btn" data-tab="gallery" onclick="switchTab('gallery')">🖼️ Images retouchées (Avant / Après — 13)</button>
+    <button class="tab-btn" data-tab="stratec" onclick="switchTab('stratec')">🖨️ Fiche imprimeur STRATEC</button>
+  </nav>
+
+  <!-- Filters bar -->
+  <section class="toolbar" id="filterToolbar">
+    <div class="toolbar-row">
+      <div class="filter-group" id="prioFilters">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--muted);">Priorité :</span>
+        <button class="pill p1 active" data-prio="1" onclick="setPrio(1)">🔴 Indispensable (35)</button>
+        <button class="pill p2" data-prio="2" onclick="setPrio(2)">🟠 Recommandé (68)</button>
+        <button class="pill p3" data-prio="3" onclick="setPrio(3)">🟢 Optionnel (43)</button>
+        <button class="pill" data-prio="0" onclick="setPrio(0)">Toutes (146)</button>
+      </div>
+      <div class="filter-group">
+        <label style="font-size:0.81rem;display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--muted);">
+          <input type="checkbox" id="editorModeToggle" checked onchange="toggleEditorMode()">
+          Mode Éditeur
+        </label>
+        <button class="action-btn" onclick="exportJSON()" title="Enregistrer votre avancement pour le transmettre à un collègue">💾 Sauver (.json)</button>
+        <button class="action-btn" onclick="document.getElementById('importFile').click()">📂 Charger (.json)</button>
+        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importJSON(event)">
+        <button class="action-btn" onclick="exportCSV()">⬇️ CSV</button>
+        <button class="action-btn" onclick="window.print()">🖨️ Imprimer</button>
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <div class="filter-group" id="catFilters">
+        <span style="font-size:0.82rem;font-weight:700;color:var(--muted);">Catégorie :</span>
+        <button class="pill active" data-cat="ALL" onclick="setCat('ALL')">Toutes</button>
+        <button class="pill" data-cat="Prepresse" onclick="setCat('Prepresse')">Prépresse STRATEC</button>
+        <button class="pill" data-cat="Maquette" onclick="setCat('Maquette')">Maquette & Visuels</button>
+        <button class="pill" data-cat="Coquille" onclick="setCat('Coquille')">Coquilles & Grammaire</button>
+        <button class="pill" data-cat="Coherence" onclick="setCat('Coherence')">Cohérence & Titres</button>
+        <button class="pill" data-cat="Orthotypo" onclick="setCat('Orthotypo')">Orthotypographie</button>
+        <button class="pill" data-cat="Style" onclick="setCat('Style')">Style & Formulations</button>
+      </div>
+    </div>
+    <div class="toolbar-row">
+      <input type="search" id="searchInput" placeholder="Rechercher une page (ex. 142), un mot (ex. Évron, apud, 1906, WeatherSpark)…" oninput="render()">
+      <select id="pageJump" onchange="setExactPage(this.value)">
+        <option value="ALL">Toutes les pages (Global + 1–142)</option>
+      </select>
+      <select id="statusFilter" onchange="render()">
+        <option value="ALL">Statut : Tous</option>
+        <option value="todo">À voir</option>
+        <option value="done">Corrigé ✓</option>
+        <option value="skip">On laisse —</option>
+      </select>
+    </div>
+  </section>
+
+  <!-- Main list -->
+  <section id="listContainer"></section>
+
+  <!-- Quick Wins (Search & Replace in Publisher) -->
+  <section id="quickwinsSection" class="hidden">
+    <div class="info-panel" style="margin-bottom:16px;">
+      <h2>⚡ Gains rapides dans Microsoft Publisher (~10 minutes)</h2>
+      <p>Ces corrections mécaniques reviennent à plusieurs endroits dans les 142 pages et se règlent en quelques secondes avec <strong>Ctrl + H (Rechercher et remplacer)</strong> dans Publisher. Cliquez sur « Copier » pour coller directement le caractère accentué.</p>
+    </div>
+    <div id="qwContainer"></div>
+  </section>
+
+  <!-- Before/After Gallery -->
+  <section id="gallerySection" class="hidden">
+    <div class="info-panel" style="margin-bottom:18px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <h2 style="margin:0;">🖼️ Comparatif Avant / Après — 13 visuels retouchés (300 DPI)</h2>
+        <a class="dl-btn" href="images_retouchees_martignat.zip" download>📦 Télécharger tout le dossier (.zip)</a>
+      </div>
+      <p style="margin-top:10px;">Vous êtes entièrement libre de reprendre tout ou partie de ces fichiers dans Publisher. Chaque visuel est cliquable pour zoomer et téléchargeable individuellement en 1 clic.</p>
+      <div class="callout">
+        <strong>Transparence sur les autres photographies (p. 112, p. 126–138, etc.) :</strong> nous n’avons <em>volontairement pas</em> utilisé d’agrandisseur IA sur vos photographies historiques ou vues aériennes réelles (l’IA invente de faux visages ou toitures). Pour retrouver la vraie netteté <strong>300 DPI</strong> sur les 241 photos du livre, la méthode parfaite et sans perte consiste à <strong>réexporter directement depuis Microsoft Publisher à partir de vos photos originales, sans passer par iLovePDF</strong>.
+      </div>
+    </div>
+    <div id="galleryList"></div>
+  </section>
+
+  <!-- STRATEC Printer Guide -->
+  <section id="stratecSection" class="hidden">
+    <div class="info-panel">
+      <h2>🖨️ Fiche pratique d’export conforme aux recommandations STRATEC</h2>
+      <p>L’ensemble de ce dossier final a été préparé en s’appuyant sur les recommandations officielles de votre imprimeur <strong>STRATEC</strong> (<a href="https://www.stratec.fr/shop/content/6-preparez-vos-fichiers" target="_blank" rel="noopener">https://www.stratec.fr/shop/content/6-preparez-vos-fichiers</a>).</p>
+
+      <h3>1. Les 5 points techniques attendus par STRATEC</h3>
+      <ul>
+        <li><strong>Format PDF haute définition :</strong> privilégier un PDF verrouillé (polices incorporées, ce qui est déjà bon dans votre fichier) et <strong>ne jamais compresser le PDF via iLovePDF</strong>.</li>
+        <li><strong>Mode colorimétrique CMJN + BAT papier :</strong> les presses impriment en <strong>CMJN</strong> alors que MS Publisher travaille en RVB. Demander à STRATEC leur profil CMJN (ex. FOGRA39 / PDF/X-1a ou X-4) et valider un <strong>BAT couleur papier</strong> (notamment pour le vert anis <code>#c7cb13</code> et les petites légendes blanches 7–8 pt sur fond sombre).</li>
+        <li><strong>Résolution 300 DPI :</strong> exporter directement depuis Publisher en mode <em>Impression commerciale</em> pour conserver les photos originales à 300 DPI.</li>
+        <li><strong>Fonds perdus (3 mm) &amp; marges de sécurité :</strong> étirer de 3 mm au-delà du bord A4 tous les fonds colorés, photos plein bord, bandeaux et onglets de folio, et laisser une zone de sécurité (≥ 5 mm au bord extérieur, idéalement <strong>18–20 mm côté reliure / petit fond</strong>).</li>
+        <li><strong>Couverture séparée &amp; transfert :</strong> demander à STRATEC le gabarit exact de couverture (4e + dos calculé selon le grammage papier + 1re). Leur portail accepte les fichiers jusqu’à 60 Mo ; au-delà (probable en 300 DPI), utiliser WeTransfer ou un lien Cloud comme indiqué par STRATEC.</li>
+      </ul>
+
+      <h3>2. Export pas-à-pas depuis Microsoft Publisher 2021</h3>
+      <ol>
+        <li>Ouvrir votre fichier <code>.pub</code> d’origine (avec les photos sources haute résolution accessibles).</li>
+        <li>Appliquer les corrections <strong>Priorité 1</strong> (et les quelques P2 / Gains rapides souhaités) et glisser les images choisies depuis <code>images_retouchees/</code>.</li>
+        <li>Dans Publisher : <strong>Fichier → Exporter → Créer un document PDF/XPS → Options → Impression commerciale</strong> → cocher <em>Autoriser les fonds perdus</em> et <em>Traits de coupe</em>.</li>
+        <li><strong>Point précieux à préserver :</strong> ne pas décaler la parité paire/impaire avant la page 96 afin que les doubles pages avant/après (p. 96–101 et p. 126–133) restent bien face à face !</li>
+      </ol>
+
+      <h3>3. Note sur les formats alternatifs</h3>
+      <div class="callout">
+        <strong>Garder Microsoft Publisher (recommandé) :</strong> c’est la voie la plus simple, fidèle et rapide, et la seule qui récupère vos photos originales à 300 DPI.<br>
+        <strong>Si vous changez d’outil un jour :</strong> <em>Affinity Publisher</em>, <em>Adobe InDesign</em> ou <em>Scribus</em> (gratuit) sont conçus nativement pour l’export PDF/X CMJN de livres reliés. <em>Adobe Illustrator</em> convient très bien pour la <strong>planche de couverture (1re + dos + 4e)</strong>, mais pas pour un intérieur de 140 pages.
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Kit de relecture consolidé selon les consignes imprimeur STRATEC — <em>Martignat, notre village, notre histoire</em>.
+</footer>
+
+<script>
+const PW_HASH = "ce1f8eb5e5bd56a2c7ad575897c48dd65f1db464d0c81a4b90aa5f93e5597023";
+const ITEMS = [{"p": 0, "prio": 1, "cat": "Prepresse", "src": "Claude & Gemini", "title": "Ajouter 3 mm de fonds perdus et traits de coupe (exigence STRATEC)", "before": "Format exact 210 × 297 mm sans aucun fond perdu (BleedBox = TrimBox = 0 mm) sur 54 pages à fond coloré, 19 photos plein bord, 140 onglets de folio et ~30 bandeaux.", "after": "Dans Publisher : Fichier > Exporter > PDF > Options > Impression commerciale → activer 3 mm de fond perdu + traits de coupe, et étirer les fonds, photos plein bord, bandeaux et onglets de folio de 3 mm hors page.", "note": "Sans fond perdu, la tolérance du massicot (±1–2 mm) laisse de fins filets blancs disgracieux sur les bords. Conforme aux directives STRATEC.", "id": "ITEM-001", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 1, "cat": "Prepresse", "src": "Claude & Gemini", "title": "Réexporter en 300 DPI directement depuis Publisher (ne plus passer par iLovePDF)", "before": "Le PDF a été compressé par iLovePDF : 241 images JPEG sont ramenées autour de 150 DPI (et 41 sous 140 DPI, dont p. 4, 18, 61, 132).", "after": "Exporter le PDF final directement depuis Publisher en « Impression commerciale » (300 DPI) à partir des photos sources. Transférer via le portail STRATEC (< 60 Mo) ou WeTransfer.", "note": "Les photos p. 126–138 sont en fait à 150 DPI (orientation paysage 1754×1241 px), sauf p. 132 à 104 DPI. Un export natif Publisher retrouve immédiatement toute la netteté des photos originales sans retouche IA.", "id": "ITEM-002", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 1, "cat": "Prepresse", "src": "Claude & Gemini", "title": "Conversion CMJN et bon à tirer (BAT) couleur papier chez STRATEC", "before": "Tout le document est en RVB (230 images RVB, aplats vectoriels RVB, 0 image CMJN). Le vert anis (#c7cb13) est hors gamut CMJN et 32 pages ont du texte blanc fin (7–10 pt) sur fond sombre.", "after": "Demander à STRATEC leur profil CMJN (ex. FOGRA39 / PDF/X-1a ou X-4) et faire impérativement un BAT papier sur au moins une page vert anis, une bleu foncé et une gris foncé (légendes 7–8 pt).", "note": "Conforme aux consignes STRATEC (les suites MS Office travaillent en RVB par défaut, ce qui ternit les verts vifs à l’impression).", "id": "ITEM-003", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 1, "cat": "Prepresse", "src": "Claude & Gemini", "title": "Séparer la couverture (1re + dos + 4e) du corps d’ouvrage (140 pages)", "before": "Les couvertures (p. 1 et p. 142) sont incluses dans le PDF de 142 pages, sans dos/tranche. Le Sommaire (p. 2) tombe en 2e de couverture avec un folio « 2 ».", "after": "Valider avec STRATEC le gabarit de couverture séparée (largeur du dos selon grammage papier + texte de dos) et le nombre de pages intérieures (140 pages = multiple de 4 ; attention à ne pas décaler la parité paire/impaire des doubles pages p. 96–101 et 126–133 !).", "note": "Très bon point à préserver : vos doubles pages avant/après (96|97, 98|99, 100|101, 126|127… 132|133) tombent parfaitement en vis-à-vis !", "id": "ITEM-004", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 1, "cat": "Prepresse", "src": "Claude & Gemini", "title": "Adapter les ~30 rectangles « ► Lien vers… » pour la version papier", "before": "p. 4 à p. 20 : les bandeaux bleus mentionnent un « lien direct dans la version numérique » sans aucun numéro de page.", "after": "Ajouter simplement « (p. XX) » à la fin de chaque rectangle (ex. « ► Traces de dinosaures (p. 21) ») et adapter la phrase p. 4.", "note": "Rend immédiatement utile sur papier cette excellente idée de navigation thématique !", "id": "ITEM-005", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 4, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Coupure de presse Le Progrès très basse résolution (73 DPI)", "before": "Image 222 × 94 px affichée en 77 × 33 mm (73 DPI), bord gauche rogné.", "after": "Remplacer par l’image nettoyée et contrastée en 300 DPI fournie dans le dossier.", "note": "Fichier prêt à l’emploi : images_retouchees/p004_coupure_le_progres_amelioree_300dpi.png", "img": "images_retouchees/p004_coupure_le_progres_amelioree_300dpi.png", "id": "ITEM-006", "chapter": "Martignat au fil des siècles", "crop": "", "crop_cap": ""}, {"p": 7, "prio": 1, "cat": "Coquille", "src": "Claude & Gemini", "title": "Erreur d’accent aigu « Á » au lieu de « À » (et apostrophe inversée)", "before": "« Á Martignat, le château… » et « ► L‘église Saint-Maurice »", "after": "« À Martignat, le château… » et « ► L’église Saint-Maurice »", "note": "Même faute de frappe « Á » présente en p. 77 et p. 79 (corrigeable d’un coup par Rechercher-Remplacer Á → À).", "id": "ITEM-007", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 11, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Point orphelin « . » superposé au numéro de page 11", "before": "Un bloc texte contenant un point noir « . » chevauche directement le folio 11 en pied de page.", "after": "Supprimer ce point parasite (même nettoyage facile sur 14 autres pages : p. 10, 41, 77, 81 ×2, 90, 104–110, 117).", "note": "Très rapide à nettoyer dans Publisher.", "id": "ITEM-008", "chapter": "Martignat au fil des siècles", "img": "", "crop": "apercus/crop_p011_folio_point.jpg", "crop_cap": "Point noir orphelin superposé au folio 11"}, {"p": 18, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Coupure de L’Abeille du Bugey basse résolution (101 DPI) + espace avant point", "before": "Scan 266 × 286 px un peu gris ; texte : « François VUILLERME y perdront la vie . »", "after": "Utiliser le scan restauré 300 DPI fourni ; corriger en « François VUILLERME, y perdent la vie. »", "note": "Fichier prêt à l’emploi : images_retouchees/p018_coupure_abeille_bugey_nettoyee_300dpi.png", "img": "images_retouchees/p018_coupure_abeille_bugey_nettoyee_300dpi.png", "id": "ITEM-009", "chapter": "Martignat au fil des siècles", "crop": "", "crop_cap": ""}, {"p": 23, "prio": 1, "cat": "Maquette", "src": "Gemini", "title": "Débordement hors page à droite (−0,7 mm), folio 23 doublé et photo mordue", "before": "La légende « Longueur de 15 à 30 m… » sort du bord droit ; deux blocs folio « 23 » sont superposés ; l’illustration basse est mordue par l’onglet du folio 23.", "after": "Réduire légèrement la largeur du cadre légende, supprimer le folio en doublon et remonter/réduire l’image basse de ~8 mm.", "note": "Empêche le texte d’être coupé net au massicot.", "id": "ITEM-010", "chapter": "Traces de dinosaures", "img": "", "crop": "apercus/crop_p023_debord_folio.jpg", "crop_cap": "Débordement droit et photo mordue par le folio 23"}, {"p": 24, "prio": 1, "cat": "Maquette", "src": "Gemini", "title": "Débordement hors page à droite (−0,9 mm) et image mordue par le folio 24", "before": "La légende « De 8,5 à 9,7 m de long… » sort du bord droit ; l’illustration basse touche le pavé folio 24.", "after": "Rétrécir légèrement la boîte de légende et remonter l’illustration de quelques millimètres.", "note": "Risque de rognage de la fin de ligne au massicot.", "id": "ITEM-011", "chapter": "Traces de dinosaures", "img": "", "crop": "", "crop_cap": ""}, {"p": 26, "prio": 1, "cat": "Maquette", "src": "Claude", "title": "Panneau de l’illustration IA écrit « MARTIGNIACUS » au lieu de « MARTINIACUM »", "before": "L’illustration IA en bas de page affiche un panneau en bois « MARTIGNIACUS », alors que le texte juste au-dessus explique l’étymologie « Martiniacum ».", "after": "Remplacer par l’illustration retouchée fournie où le panneau indique exactement « MARTINIACUM » (même dessin, 300 DPI).", "note": "Image retouchée prête à l’emploi dans images_retouchees/p026_illustration_IA_Martiniacum_300dpi.png !", "img": "images_retouchees/p026_illustration_IA_Martiniacum_300dpi.png", "id": "ITEM-012", "chapter": "Étymologie du nom de Martignat", "crop": "", "crop_cap": ""}, {"p": 27, "prio": 1, "cat": "Coquille", "src": "Claude & Gemini", "title": "Balises Markdown visibles « *apud* » dans le texte", "before": "« Le terme latin *apud* peut ici être traduit par \"chez\". »", "after": "« Le terme latin apud [en italique, sans astérisques] peut ici être traduit par « chez ». »", "note": "Petite scorie de copier-coller très visible à l’impression : 5 secondes à corriger.", "id": "ITEM-013", "chapter": "Étymologie du nom de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 41, "prio": 1, "cat": "Coquille", "src": "Claude & Gemini", "title": "Faute de frappe « etait » sans accent (et point orphelin « . »)", "before": "« où l’instruction religieuse etait alors peu développée. »", "after": "« où l’instruction religieuse était alors peu développée. » (et supprimer le point orphelin sous le texte).", "note": "Coquille simple à corriger.", "id": "ITEM-014", "chapter": "Les Joséphistes", "img": "", "crop": "", "crop_cap": ""}, {"p": 47, "prio": 1, "cat": "Coherence", "src": "Claude & Gemini", "title": "Incohérence de temps : l’élection de mars 2026 est écrite au futur (« sera »)", "before": "« En mars 2026, Marilyn PECHOUX sera la première femme élue à la fonction de maire de la commune. »", "after": "« En mars 2026, Marilyn PECHOUX devient [ou : est devenue] la première femme élue maire de la commune. »", "note": "L’ouvrage paraît en janvier 2027 et Marilyn Pechoux signe l’édito p. 3 en tant que maire élue.", "id": "ITEM-015", "chapter": "Maires et élections communales", "img": "", "crop": "", "crop_cap": ""}, {"p": 49, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Légende coupée en deux par le pavé du folio 49", "before": "« Plan de la Section C dite \"d'Evron” du cadastre [49] Napoléonien de 1839 » — des espaces manuels sautent par-dessus le folio 49.", "after": "Remonter la carte de 8 mm pour placer la légende entière au-dessus du folio : « Plan de la section C dite « d’Évron » du cadastre napoléonien de 1839 – Archives de l’Ain ».", "note": "Correction très bénéfique visuellement ; en profiter pour accentuer « Évron » dans le titre p. 49.", "id": "ITEM-016", "chapter": "Évron, section de commune", "img": "", "crop": "apercus/crop_p049_folio_legende.jpg", "crop_cap": "Légende coupée en deux par le folio 49"}, {"p": 54, "prio": 1, "cat": "Coquille", "src": "Claude & Gemini", "title": "Phrase inachevée (sans proposition principale)", "before": "« Alors qu’il aborde Martignat, par l’ancienne route au-dessus du village, celle qui, du Landéron à Montréal, arrive au Pavé dans le village. Le cheval fourbu fait un faux pas. »", "after": "« Alors qu’il aborde Martignat par l’ancienne route au-dessus du village — celle qui, du Landéron à Montréal, arrive au Pavé —, le cheval fourbu fait un faux pas. »", "note": "Il suffit de remplacer le point final par une virgule pour relier les deux morceaux.", "id": "ITEM-017", "chapter": "Les chats de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 55, "prio": 1, "cat": "Maquette", "src": "Claude", "title": "Lettrine cassée « Il existe… » (le « I » s’affiche décalé / tronqué)", "before": "Début du paragraphe « La marche des chats » : la lettrine du « I » apparaît comme un « ı » décalé.", "after": "Supprimer l’effet lettrine sur ce paragraphe (ou la recréer proprement) et remonter un peu la couverture qui frôle le folio 55.", "note": "Très rapide dans Publisher.", "id": "ITEM-018", "chapter": "Les chats de Martignat", "img": "", "crop": "apercus/crop_p055_lettrine.jpg", "crop_cap": "Lettrine cassée « ıl existe »"}, {"p": 56, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Ombre portée à 38 DPI débordant hors page derrière la partition", "before": "La photo de la partition est en réalité en excellente définition (6000 × 4000 px !), mais l’ombre portée PNG générée par Publisher derrière elle est à 38 DPI et dépasse du bord haut.", "after": "Supprimer l’ombre portée Publisher (ou utiliser le fichier propre 300 DPI fourni sans ombre).", "note": "Fichier prêt à l’emploi : images_retouchees/p056_partition_chats_propre_sans_ombre_300dpi.jpg", "img": "images_retouchees/p056_partition_chats_propre_sans_ombre_300dpi.jpg", "id": "ITEM-019", "chapter": "Les chats de Martignat", "crop": "", "crop_cap": ""}, {"p": 61, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Scans du Mémoire Douglas à 77 DPI (très flous et grisés)", "before": "Les deux moitiés scannées du résumé judiciaire (77–78 DPI) ont un fond gris tacheté qui nuira à la lisibilité sur papier.", "after": "Remplacer par la version nettoyée, réunie et fortement contrastée à 300 DPI fournie dans le dossier.", "note": "Amélioration visuelle spectaculaire tout en gardant 100 % du texte authentique : images_retouchees/p061_memoire_douglas_nettoye_contraste_300dpi.png", "img": "images_retouchees/p061_memoire_douglas_nettoye_contraste_300dpi.png", "id": "ITEM-020", "chapter": "Procès pour les droits à la forêt", "crop": "", "crop_cap": ""}, {"p": 69, "prio": 1, "cat": "Maquette", "src": "Gemini", "title": "Document manuscrit de 1972 mordu par le pavé du folio 69", "before": "Le bas du rapport manuscrit de rentrée passe sous l’onglet du folio 69.", "after": "Réduire très légèrement la hauteur du scan (~6 mm) pour le dégager proprement au-dessus du folio.", "note": "Évite de masquer la signature au bas du rapport.", "id": "ITEM-021", "chapter": "L’école publique à Martignat", "img": "", "crop": "apercus/crop_p069_folio_rapport.jpg", "crop_cap": "Document manuscrit mordu par le folio 69"}, {"p": 74, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Carte postale de la gare mordue par le pavé du folio 74", "before": "Le pavé bleu du folio 74 empiète sur le bas de la carte postale et repousse la légende « Ancienne carte postale » sur la droite.", "after": "Réduire légèrement la carte postale (ou la photo haute) de ~8 mm pour centrer la légende proprement au-dessus du folio.", "note": "Rendra cette superbe page beaucoup plus aérée.", "id": "ITEM-022", "chapter": "1885, le train arrive", "img": "", "crop": "apercus/crop_p074_folio_gare.jpg", "crop_cap": "Carte postale mordue par le folio 74"}, {"p": 77, "prio": 1, "cat": "Coquille", "src": "Claude & Gemini", "title": "Erreur d’accent aigu « Á » au lieu de « À »", "before": "« Á l’époque, le Bottin différenciait… »", "after": "« À l’époque, le Bottin différenciait… »", "note": "Même erreur qu’en p. 7 et p. 79.", "id": "ITEM-023", "chapter": "La téléphonie & La Poste", "img": "", "crop": "", "crop_cap": ""}, {"p": 79, "prio": 1, "cat": "Coquille", "src": "Claude & Gemini", "title": "Erreur d’accent aigu « Á » au lieu de « À »", "before": "« Á partir du 1er février 2009 »", "after": "« À partir du 1er février 2009 »", "note": "Même erreur qu’en p. 7 et p. 77.", "id": "ITEM-024", "chapter": "La téléphonie & La Poste", "img": "", "crop": "", "crop_cap": ""}, {"p": 103, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Photo Google Street View avec filigrane « © 2026 Google » et folio incrusté", "before": "La capture Street View en bas de page affiche un filigrane « © 2026 Google » dans le ciel, descend à 0,1 mm du bord bas (sans fond perdu) et est traversée par le folio 103.", "after": "Idéalement, remplacer par une photo personnelle prise sur place (les conditions Google interdisent l’usage commercial imprimé sans autorisation pour un livre vendu 8 €), et la remonter au-dessus du folio.", "note": "Point de vigilance juridique et visuel important.", "id": "ITEM-025", "chapter": "Autoroute A404", "img": "", "crop": "apercus/crop_p103_streetview.jpg", "crop_cap": "Filigrane Google dans le ciel et folio 103 sur la route"}, {"p": 111, "prio": 1, "cat": "Maquette", "src": "Gemini", "title": "Texte débordant au bord droit (−0,1 mm) en bas de page", "before": "Le bloc « À Martignat, la croix du Crêt Béni est donc associée… » atteint le bord physique droit de la page.", "after": "Réduire la largeur du cadre texte pour retrouver la marge droite standard (et ajouter un petit espace au-dessus de « La mission se terminait… »).", "note": "Évite que les dernières lettres soient coupées au massicot.", "id": "ITEM-026", "chapter": "Les croix de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 115, "prio": 1, "cat": "Coquille", "src": "Claude & Gemini", "title": "Faute d’orthographe « coté sud » au lieu de « côté sud »", "before": "Légende : « Passage sous les arcades, coté sud »", "after": "« Passage sous les arcades, côté sud »", "note": "Coquille très visible sous la photo.", "id": "ITEM-027", "chapter": "Mairie et fruitières", "img": "", "crop": "", "crop_cap": ""}, {"p": 119, "prio": 1, "cat": "Maquette", "src": "Gemini", "title": "Curseurs rouges « Maintenant » visibles sur les deux graphiques WeatherSpark", "before": "Les deux captures météo conservent un trait rouge vertical et la mention « Maintenant » (date du jour de capture web).", "after": "Remplacer par les deux versions nettoyées à 300 DPI sans curseur fournies dans le dossier.", "note": "Fichiers prêts : images_retouchees/p119_weatherspark_vents_sans_curseur_300dpi.png et p119_weatherspark_temperatures_sans_curseur_300dpi.png", "img": "images_retouchees/p119_weatherspark_vents_sans_curseur_300dpi.png", "id": "ITEM-028", "chapter": "Climat et évènements climatiques", "crop": "apercus/avant_p119_vents.jpg", "crop_cap": "Trait rouge vertical et mention « Maintenant » sur le graphique"}, {"p": 121, "prio": 1, "cat": "Maquette", "src": "Gemini", "title": "Légende traversée par le pavé du folio 121", "before": "La légende basse « Toujours la crue de février 1990… » passe directement derrière/à travers le pavé folio 121.", "after": "Réduire légèrement la hauteur des deux photos de ~4 mm chacune pour placer la légende nettement au-dessus du folio.", "note": "Collision très visible.", "id": "ITEM-029", "chapter": "Climat et évènements climatiques", "img": "", "crop": "apercus/crop_p121_folio_legende.jpg", "crop_cap": "Légende traversée par le folio 121"}, {"p": 123, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "Légende scindée par le pavé du folio 123 (et « A défaut » sans accent)", "before": "« A défaut de photographie de 1999 [123] Illustration générée par IA »", "after": "Remonter légèrement l’illustration pour réunir la légende au-dessus du folio : « À défaut de photographie de 1999 – Illustration générée par IA – D. BEJANNIN ».", "note": "Même cas que p. 49 et p. 121.", "id": "ITEM-030", "chapter": "Climat et évènements climatiques", "img": "", "crop": "apercus/crop_p123_folio_legende.jpg", "crop_cap": "Légende scindée par le folio 123"}, {"p": 125, "prio": 1, "cat": "Coherence", "src": "Gemini", "title": "Index des pages 126 à 138 inutilisable car les folios 126–138 sont cachés", "before": "La p. 125 renvoie précisément à « Pages 126 et 128 : années 1950 », « Pages 130 et 132 : années 1960 »… Mais les 13 photos suivantes recouvrent leurs folios (avec en p. 130 un petit liseré bleu qui bave en bas) et ne portent aucune légende ni date.", "after": "Soit faire passer les folios au premier plan (dans une discrète pastille) + ajouter une courte mention d’année/lieu dans un coin extérieur sur chaque page p. 126–138 ; et corriger les petites bordures blanches irrégulières (1–4 mm) en p. 128, 130, 132, 135.", "note": "Sublimera complètement cette très belle galerie finale avant/après ! Aussi corriger « en 2026 . » → « en 2026. »", "id": "ITEM-031", "chapter": "Vues d’hier et d’aujourd’hui", "img": "", "crop": "apercus/crop_p130_bord_folio.jpg", "crop_cap": "Exemple p. 130 : folio caché (liseré bleu en bas) et marge blanche irrégulière"}, {"p": 139, "prio": 1, "cat": "Coherence", "src": "Claude & Gemini", "title": "Erreur d’ordre alphabétique dans les Remerciements : JACQUIOT avant JACQUAND", "before": "Dans « Nos référents et contributeurs, par ordre alphabétique » : Michèle et Guy JACQUIOT figure avant Marcel JACQUAND.", "after": "Inverser les deux lignes : Marcel JACQUAND puis Michèle et Guy JACQUIOT (et supprimer la double espace dans « Michèle  et Guy »).", "note": "Très simple à corriger et important pour les personnes remerciées.", "id": "ITEM-032", "chapter": "Remerciements", "img": "", "crop": "", "crop_cap": ""}, {"p": 140, "prio": 1, "cat": "Coquille", "src": "Claude & Gemini", "title": "Coquilles majeures en Références : date « 36 février 1936 » et « Marcel JACVQUAND »", "before": "« 1936_02_36_LE NOUVELISTE » (le 36 février n’existe pas ! + un seul « l ») ; « Marcel JACVQUAND » (V parasite) ; « Témoignages locaux des Mesdames… » (×2).", "after": "Corriger la date (26 février 1936 ? *Le Nouvelliste*), corriger en « Marcel JACQUAND », et remplacer « des Mesdames » par « de Mesdames » (×2).", "note": "Fautes qui sautent immédiatement aux yeux en fin d’ouvrage.", "id": "ITEM-033", "chapter": "Références", "img": "", "crop": "", "crop_cap": ""}, {"p": 141, "prio": 1, "cat": "Coherence", "src": "Gemini", "title": "La dernière page intérieure (p. 141) souhaite « une excellente lecture »", "before": "Dernière phrase du livre : « Il ne nous reste plus qu’à vous souhaiter une excellente lecture. »", "after": "Soit déplacer cette page en ouverture (juste après le Mot de Mme le Maire), soit adapter la chute en postface : « Nous espérons que vous aurez pris autant de plaisir à parcourir ces pages que nous en avons eu à les concevoir. »", "note": "Très joli texte de l’équipe : une simple retouche de la dernière phrase suffit si vous gardez la page à la fin !", "id": "ITEM-034", "chapter": "25 ans de Martignat Info", "img": "", "crop": "", "crop_cap": ""}, {"p": 142, "prio": 1, "cat": "Maquette", "src": "Claude & Gemini", "title": "4e de couverture : 4 corrections critiques (crédit dans le dos, fautes, logo)", "before": "1) Ligne verticale « ED2027-01 Rédaction… » collée à 7,6 mm du bord droit (= le dos du livre !) et 0,9 mm du bord haut ; 2) « M.BEVAND, M.BEREIZIAT » inversés vs p. 141 ; 3) virgule manquante « Y.NOVAKOSKI I.PAQUIER » ; 4) « Edition » sans accent ; 5) logo posé sur un carré blanc opaque.", "after": "Déplacer la ligne crédits à gauche ou en pied de page (≥ 12 mm des bords) ; corriger « M. BEREIZIAT, M. BEVAND », « A.-L. CONVERT », « Y. NOVAKOSKI, I. PAQUIER », « Édition de janvier 2027 » ; utiliser le logo détouré transparent 300 DPI fourni.", "note": "La 4e de couverture est la première chose que le lecteur regarde en retournant le livre ! Logo détouré prêt : images_retouchees/p142_logo_martignat_detoure_pour_fond_bleu_300dpi.png", "img": "images_retouchees/p142_logo_martignat_detoure_pour_fond_bleu_300dpi.png", "id": "ITEM-035", "chapter": "4e de couverture", "crop": "apercus/crop_p142_pied_dos.jpg", "crop_cap": "Pied de 4e de couv. (« Edition ») + crédit vertical côté dos"}, {"p": 0, "prio": 2, "cat": "Prepresse", "src": "Claude & Gemini", "title": "Marges en vis-à-vis (petit fond de reliure 18–20 mm)", "before": "Marges identiques de ~12,7 mm partout (format bulletin agrafé), sans espace supplémentaire côté reliure.", "after": "Pour un livre relié de 140 pages, viser un petit fond (côté reliure) de 18 à 20 mm (ou la valeur recommandée par STRATEC selon le type de reliure choisi).", "note": "Sans cela, les bords intérieurs (surtout sur les pages paires) seront un peu coincés dans le pli. Si tout re-maquetter prend trop de temps, vérifier au moins qu’aucun texte ni tableau n’est à moins de 15 mm du pli.", "id": "ITEM-036", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 2, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "Rechercher-Remplacer rapide : « Evron » → « Évron » (35×) et « Emile » → « Émile » (33×)", "before": "« Evron » apparaît 35 fois sans accent contre 8 fois avec accent (parfois sur la même page, ex. p. 49, 50, 60). « Emile » apparaît 33 fois sans accent.", "after": "Lancer deux Rechercher-Remplacer dans Publisher : « Evron » → « Évron » et « Emile » → « Émile » (plus « Etienne » → « Étienne », « Etat » → « État », « Eglises » → « Églises », « Age/Agé » → « Âge/Âgé »).", "note": "Correction quasi instantanée (2 minutes) à très fort impact visuel pour un livre local !", "id": "ITEM-037", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 2, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "Rechercher-Remplacer rapide : « A » en début de phrase → « À » (19×) et « Á » → « À » (3×)", "before": "19 phrases débutent par « A » sans accent (vs 18 avec « À »), et 3 portent un accent aigu « Á » (p. 7, 77, 79).", "after": "Uniformiser en « À » (p. 4, 7 ×2, 8, 10, 19, 40, 44, 46, 63, 65, 67, 85, 86, 89 ×2, 116, 118, 123).", "note": "La police Century Gothic possède parfaitement le « À ».", "id": "ITEM-038", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 2, "cat": "Coherence", "src": "Claude & Gemini", "title": "Harmoniser les divergences de titres entre Sommaire (p. 2), bandeaux et chapitres", "before": "18 écarts mineurs ou francs, notamment : « Les bâtiments communaux » (p. 2) vs « Mairie et Fruitières » (p. 114) ; « Vues d’hier et d’aujourd’hui » (p. 2) vs « Martignat, d’hier à aujourd’hui » (p. 125) ; « Corps des sapeurs-pompiers » vs « Sapeurs-pompiers de Martignat » (p. 65) ; « Carte » vs « Cartographie de Cassini » (p. 44) ; « Population de Martignat » (p. 14) vs « Démographie » (p. 63).", "after": "Aligner en priorité les gros écarts (p. 114, p. 125, p. 14, p. 20, p. 38) et corriger les majuscules fautives (« 14 juillet », « Solidarité et associations », « La bataille de février 1637 »).", "note": "Note rassurante : les 38 numéros de page du Sommaire sont tous parfaitement exacts !", "id": "ITEM-039", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Supprimer les 15 points isolés orphelins « . » et les caractères Arial de substitution", "before": "15 paragraphes vides contenant un point « . » (p. 10, 11, 41, 77, 81 ×2, 90, 104–110, 117) ; 10 exposants Unicode « ᵉ » et 5 doubles primes « ʺ » (p. 10, 11, 30, 31, 33, 40, 42, 63, 94, 95, 122) basculent en police Arial.", "after": "Supprimer les 15 points parasites ; remplacer « ᵉ » par un vrai « e » mis en exposant Publisher et « ʺ » par « ».", "note": "Nettoyage rapide qui évite les petits points noirs inattendus à l’impression.", "id": "ITEM-040", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 2, "cat": "Maquette", "src": "Claude", "title": "Passer en fer à gauche les colonnes étroites à justification cassée (« lézardes »)", "before": "Grands blancs entre les mots dans des blocs étroits justifiés : p. 8, p. 13 (titre), p. 17, p. 31 (titre « Une reconstruction sur les »), p. 60 (titre), p. 69, p. 76, p. 79, p. 84, p. 85, p. 86.", "after": "Passer ces 10 blocs étroits et intertitres sur 2 lignes en alignement à gauche (fer à gauche).", "note": "Amélioration visuelle immédiate en 1 clic par bloc.", "id": "ITEM-041", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 2, "cat": "Prepresse", "src": "Claude & Gemini", "title": "Mentions légales d’un ouvrage vendu 8,00 € TTC (p. 142 ou p. 141)", "before": "Seule la mention « Édition de janvier 2027 – Impression STRATEC – 8,00 € TTC » figure en p. 142.", "after": "Vérifier avec STRATEC l’ajout des mentions légales usuelles : éditeur (Mairie de Martignat + adresse), directeur de publication, achevé d’imprimer / dépôt légal (janvier 2027), et ISBN si diffusion hors mairie.", "note": "Simple petit pavé discret en bas de p. 141 ou p. 142.", "id": "ITEM-042", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 1, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Alléger la 1re de couverture (doublon des coordonnées et centrage du titre)", "before": "Téléphone, mail, site, Illiwap et réseaux sociaux apparaissent en bas de la p. 1 ET à l’identique en p. 142. « notre histoire » est très proche du bord droit (8,8 mm).", "after": "Garder les coordonnées uniquement sur la 4e de couverture (p. 142) pour donner à la p. 1 l’allure d’un vrai livre relié, et recentrer légèrement « Notre village, notre histoire ».", "note": "Geste simple qui valorise énormément l’objet livre.", "id": "ITEM-043", "chapter": "Couverture (1re de couv.)", "img": "", "crop": "", "crop_cap": ""}, {"p": 2, "prio": 2, "cat": "Maquette", "src": "Gemini", "title": "Sommaire : aligner les numéros de page à droite + ajouter des points de conduite", "before": "Les numéros de page sont alignés à gauche (le « 3 » s’aligne sous le « 1 » de « 102 »), sans pointillés sur 15 cm de large.", "after": "Poser une tabulation droite avec points de conduite discrets (« ……… ») et retirer l’onglet folio « 2 » si le Sommaire reste en 2e de couverture.", "note": "Rend la lecture du Sommaire beaucoup plus confortable.", "id": "ITEM-044", "chapter": "Sommaire", "img": "", "crop": "apercus/crop_p002_sommaire.jpg", "crop_cap": "Aperçu du Sommaire (alignement gauche des folios)"}, {"p": 4, "prio": 2, "cat": "Coherence", "src": "Claude", "title": "Intertitre « De l’âge du Bronze à l’âge du Fer » vs site néolithique", "before": "L’intertitre dit « De l’âge du Bronze à l’âge du Fer », mais le texte et la coupure parlent d’un site néolithique (3 500 av. J.-C.).", "after": "Suggestion : « De la Préhistoire à l’âge du Fer » (ou « Du Néolithique à l’âge du Fer »).", "note": "Cohérence interne facile à ajuster.", "id": "ITEM-045", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 14, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Syntaxe de la phrase sur Louis Auguste Chatron (relatif « dont » mal rattaché)", "before": "« Parmi eux, Louis Auguste CHATRON, un enfant de Martignat, distingué pour sa belle conduite dont vous retrouvez la gravure commémorative. »", "after": "« Parmi eux figure Louis Auguste CHATRON, enfant de Martignat distingué pour sa belle conduite, dont vous découvrez ci-contre le diplôme commémoratif. »", "note": "Rattache correctement « dont » au soldat plutôt qu’à sa conduite.", "id": "ITEM-046", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 16, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Deux accents oubliés dans le titre « séparation des Eglises et de l’Etat »", "before": "« 1905, séparation des Eglises et de l’Etat » (alors que la ligne juste dessous écrit bien « Églises » et « État » !).", "after": "« 1905, séparation des Églises et de l’État »", "note": "Contraste immédiat entre le titre et la première ligne.", "id": "ITEM-047", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 17, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« Trait d’humeur » → « Billet d’humeur » + accents « Élu » / « Émile »", "before": "« Elu régulièrement maire… Emile PROST… » ; légende : « Trait d’humeur extrait de L’Abeille du Bugey ».", "after": "« Élu… Émile PROST… » ; « Billet d’humeur extrait de *L’Abeille du Bugey* » (vérifier aussi le léger chevauchement des cadres texte p. 17).", "note": "« Trait d’humeur » est une confusion avec « trait d’humour » / « billet d’humeur ».", "id": "ITEM-048", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 27, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Accents manquants dans le tableau des noms (ANNEE, EVRON, L’ILE)", "before": "En-têtes : « ANNEE », « EVRON » ; cellule 1299 : « LA MAISON FORTE DE L'ILE DE MARTIGNIA » ; texte : « d’Evron \"Apud Yvrom \" ».", "after": "« ANNÉE », « ÉVRON », « L’ÎLE », et retirer l’espace avant le guillemet fermant de « Apud Yvrom ».", "note": "Tableau très lisible et mis en valeur.", "id": "ITEM-049", "chapter": "Étymologie du nom de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 30, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Supprimer le bloc texte blanc invisible « Histoire de Martignat » (36 pt)", "before": "Une boîte texte oubliée en blanc 36 pt (« Histoire de Martignat ») chevauche le texte d’intro de l’église.", "after": "Sélectionner et supprimer cette zone fantôme dans Publisher.", "note": "Évite toute mauvaise surprise lors de la conversion CMJN chez l’imprimeur.", "id": "ITEM-050", "chapter": "L’église Saint-Maurice", "img": "", "crop": "", "crop_cap": ""}, {"p": 32, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Apostrophe inversée « l‘Annonciation » + virgule devant verbe inversé", "before": "« Fresque de l‘Annonciation » ; « Sur le mur du côté est, fut mise au jour… »", "after": "« Fresque de l’Annonciation » ; « Sur le mur est a été mise au jour… »", "note": "À corriger en même temps que les autres « ‘ » (p. 7, 63, 64).", "id": "ITEM-051", "chapter": "L’église Saint-Maurice", "img": "", "crop": "", "crop_cap": ""}, {"p": 33, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Dernière puce incompatible avec la liste « On y découvre notamment : »", "before": "L’avant-dernière puce finit par un point (« … Alacoque. ») puis une puce suit avec une phrase complète (« • Deux plaques de marbre rappellent… »).", "after": "Retirer la puce devant « Deux plaques de marbre… » pour en faire un paragraphe normal juste sous la liste.", "note": "Beaucoup plus propre grammaticalement.", "id": "ITEM-052", "chapter": "L’église Saint-Maurice", "img": "", "crop": "", "crop_cap": ""}, {"p": 34, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Légende sans ponctuation entre deux phrases + « Elie » sans accent", "before": "« baptême d’Elie » ; « Les deux cloches de l’église St Maurice \"L’Harmonieuse\" est celle du bas »", "after": "« baptême d’Élie » ; « Les deux cloches de l’église Saint-Maurice. « L’Harmonieuse » est celle du bas – Photo D. BEJANNIN »", "note": "Facilite immédiatement la lecture de la légende.", "id": "ITEM-053", "chapter": "L’église Saint-Maurice", "img": "", "crop": "", "crop_cap": ""}, {"p": 35, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« Etienne II » sans accent (×3) et pronom « ils » sans antécédent", "before": "« Etienne II » (×3) ; « Elle verrouille l’accès à son monastère. De plus, ils revendiquent… »", "after": "« Étienne II » ; « De plus, les sires de THOIRE-VILLARS revendiquent… »", "note": "Clarifie qui revendique les droits.", "id": "ITEM-054", "chapter": "Le conflit de 1250", "img": "", "crop": "", "crop_cap": ""}, {"p": 36, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Accord troupe (singulier) / « Ils capturent » (pluriel)", "before": "« une autre troupe venant de Nantua… La vengeance ne s'arrête pas là. Ils capturent le jeune Humbert III »", "after": "« La vengeance ne s’arrête pas là : les Nantuatiens [ou : les assaillants] capturent le jeune Humbert III »", "note": "Corrige la rupture féminin singulier / masculin pluriel.", "id": "ITEM-055", "chapter": "Le conflit de 1250", "img": "", "crop": "", "crop_cap": ""}, {"p": 38, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Sous-titre identique au titre, virgule entre sujet/verbe et accord « les protéger »", "before": "Titre et 2e sous-titre identiques (« La Bataille de février 1637 ») ; « Martignat… censées les protéger » ; « Antoine DUPREL D'ARLOZ, écrase » ; « raids éclairs ».", "after": "Renommer le sous-titre (ex. « Le siège de Martignat ») ; « censées le protéger » ; supprimer la virgule après D’ARLOZ ; « raids éclair ».", "note": "Quatre petits correctifs concentrés sur la même page.", "id": "ITEM-056", "chapter": "La bataille de février 1637", "img": "", "crop": "", "crop_cap": ""}, {"p": 44, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« journée de cheval » au singulier et pronoms « Il » ambigus (Colbert / Picard / Cassini)", "before": "« exprimées en journée de cheval » ; « Il [le projet] est confié… » ; « Il [Picard, pas Cassini !] compte sur son aide » ; légende à 7 mm du bord droit (reliure).", "after": "« en journées de cheval » ; « Ce projet est confié… » ; « L’abbé PICARD compte sur son aide… » ; « à l’aide de lunettes » (au lieu de « A l'aide »).", "note": "Lève une vraie confusion sur qui aide qui dans la saga Cassini.", "id": "ITEM-057", "chapter": "Carte de Cassini", "img": "", "crop": "", "crop_cap": ""}, {"p": 45, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Carte de Cassini pleine page : repère optionnel sur Martignat et légende", "before": "Carte pleine page sans indication visuelle de l’emplacement de Martignat ni légende (folio 45 sans onglet standard).", "after": "Possibilité d’utiliser la version 300 DPI fournie avec un discret cercle rouge autour de Martignat, et/ou d’ajouter une petite légende en pied de page.", "note": "Image optionnelle prête : images_retouchees/p045_carte_cassini_repere_martignat_300dpi.jpg", "img": "images_retouchees/p045_carte_cassini_repere_martignat_300dpi.jpg", "id": "ITEM-058", "chapter": "Carte de Cassini", "crop": "", "crop_cap": ""}, {"p": 48, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "6 accents manquants dans le tableau des maires + légendes collées au folio 48", "before": "« Emile PROST » (×4), « Emile MAILLET », « Simon Elie PICQUET », « En 1936 » (seule date avec « En ») ; cadres légendes sous portraits touchant le folio 48.", "after": "« Émile PROST », « Émile MAILLET », « Simon Élie PICQUET », « 1936 » (ou « Octobre 1936 ») ; remonter les deux portraits de 4 mm.", "note": "Page de référence très consultée par les habitants.", "id": "ITEM-059", "chapter": "Maires et élections communales", "img": "", "crop": "", "crop_cap": ""}, {"p": 51, "prio": 2, "cat": "Coquille", "src": "Gemini", "title": "Préposition oubliée devant « Andelot-en-Montagne »", "before": "« du tronçon ferroviaire Andelot-en-Montagne (département du Jura) à La Cluse. »", "after": "« du tronçon ferroviaire reliant Andelot-en-Montagne (département du Jura) à La Cluse. » (ou « d’Andelot-en-Montagne… »).", "note": "Mot manquant qui accroche à la lecture.", "id": "ITEM-060", "chapter": "Essor économique (XIXe–XXe)", "img": "", "crop": "", "crop_cap": ""}, {"p": 52, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Espace après parenthèse « ( premier », « Etats-Unis », « Union Electrique »", "before": "« ( premier plastique artificiel) », « aux Etats-Unis », « Union Electrique », « entreprise de fabrique ».", "after": "« (premier plastique artificiel) », « aux États-Unis », « Union électrique », « première fabrique de celluloïd ».", "note": "Corrections rapides.", "id": "ITEM-061", "chapter": "Essor économique (XIXe–XXe)", "img": "", "crop": "", "crop_cap": ""}, {"p": 53, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« Age d’or » sans accent, quatre points « …. » et légende proche du folio 53", "before": "« Age d’or… », « matériels périphériques…. » ; folio 53 collé à la légende basse.", "after": "« Âge d’or… », « matériels périphériques… » ; remonter légèrement la photo basse.", "note": "Très rapide.", "id": "ITEM-062", "chapter": "Essor économique (XIXe–XXe)", "img": "", "crop": "", "crop_cap": ""}, {"p": 54, "prio": 2, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "« Saint-Claude » (personne), « révolution », « Saint-Claudiens » et « Arène / ARENE »", "before": "« corps vénéré de Saint-Claude », « la révolution en 1794 », « les Saint-Claudiens », « Auguste Arène » puis « Auguste ARENE ».", "after": "« corps vénéré de saint Claude », « la Révolution », « les Sanclaudiens » (gentilé officiel), « Auguste ARÈNE » (accentué).", "note": "Belles petites retouches historiques.", "id": "ITEM-063", "chapter": "Les chats de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 57, "prio": 2, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "Abréviation « JC.ROMAND » (×2) et « Louis-Philippe 1er »", "before": "« JC.ROMAND » (×2) ; « Roi de France, Louis-Philippe 1er pour un recours ».", "after": "« Jean-Claude ROMAND » (ou « J.-C. ROMAND ») ; « roi de France, Louis-Philippe Ier, pour un recours ».", "note": "Les souverains prennent toujours un chiffre romain (Ier).", "id": "ITEM-064", "chapter": "Un bagnard à Martignat ?", "img": "", "crop": "", "crop_cap": ""}, {"p": 63, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Tableau démographique : « 1906 » trop grand, espaces milliers, « 1796 » vs « 1793 »", "before": "Cellule « 1906 » en 12 pt au milieu de 10 pt (police Calibri) ; « 1003 / 1265 / 1527 » sans espace face à « 1 595 / 1 627 » ; titre « A partir de 1796 » alors que le tableau débute en 1793 ; « s’est accélérée par » ; dernière ligne collée au folio 63.", "after": "Uniformiser le tableau en Century Gothic même taille partout + espaces dans « 1 003 », « 1 265 », « 1 527 » ; « À partir de 1793 » (ou préciser pourquoi 1796) ; « accélérée sous l’effet de » ; remonter le bas de 5 mm.", "note": "Le « 1906 » géant saute tout de suite aux yeux dans le tableau !", "id": "ITEM-065", "chapter": "Démographie de la commune", "img": "", "crop": "apercus/crop_p063_tableau_1906.jpg", "crop_cap": "Cellule « 1906 » surdimensionnée, espaces milliers et bas de page"}, {"p": 65, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« fin 19ème », accord « le corps… ils se sont formés » et légende collée au folio", "before": "« fin 19ème » (seule occurrence en chiffres arabes du livre) ; « le corps… ils se sont formés » ; « A ses débuts » ; légende « Pompe à bras » sans tiret contre le folio 65.", "after": "« fin du XIXe siècle » ; « ces corps se sont formés » ; « À ses débuts » ; remonter légèrement la photo basse.", "note": "Harmonisation très propre.", "id": "ITEM-066", "chapter": "Sapeurs-pompiers", "img": "", "crop": "", "crop_cap": ""}, {"p": 67, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« proche de celle actuelle », « salle du conseil actuel » et « FERRY(1881 »", "before": "« proche de celle actuelle » (faute de grammaire) ; « la salle du conseil actuel » (sens inversé) ; « Jules FERRY(1881-1882) » (espace manquante) ; « BERARD ».", "after": "« proche de celle d’aujourd’hui » (ou « de l’actuelle ») ; « l’actuelle salle du conseil » ; « Jules FERRY (1881-1882) » ; vérifier « BÉRARD ».", "note": "Trois petites fautes très faciles à corriger.", "id": "ITEM-067", "chapter": "L’école publique à Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 69, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Virgule entre sujet et verbe + justification cassée", "before": "« Cette situation toute particulière, s’explique également… et par conséquent, l’arrivée… »", "after": "« Cette situation toute particulière s’explique également par la construction d’un HLM, impasse des Mésanges, et, par conséquent, par l’arrivée… » (et aligner la colonne à gauche).", "note": "Rendra la colonne gauche beaucoup plus fluide.", "id": "ITEM-068", "chapter": "L’école publique à Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 71, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« l’Etat », virgule finale sur puce et « manger à la cantine en bus »", "before": "« allaient manger à la cantine en bus à Groissiat » ; « l’Etat… (Temps d’Activités Périscolaires), » ; point final oublié sur la puce 2017.", "after": "« allaient en bus déjeuner à la cantine de Groissiat » ; « l’État… (temps d’activités périscolaires). » ; harmoniser la ponctuation des puces p. 70–72.", "note": "Évite l’image involontairement comique du pique-nique dans le bus !", "id": "ITEM-069", "chapter": "L’école publique à Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 78, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Accord « le Minitel et son 3615 équipe », espace avant point, Minitel/Internet", "before": "« le Minitel et son fameux \"3615\" équipe » ; « central téléphonique . » ; alternance minitel/Minitel et internet/Internet.", "after": "« le Minitel, avec son fameux « 3615 », équipe » ; « central téléphonique. » ; uniformiser Minitel et Internet.", "note": "Corriger aussi « à Evron » → « à Évron ».", "id": "ITEM-070", "chapter": "La téléphonie & La Poste", "img": "", "crop": "", "crop_cap": ""}, {"p": 81, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« puis celui mort en 1956 » + deux points orphelins « . »", "before": "« puis celui mort en 1956 » (pronom suivi directement d’un participe) + deux points isolés « . » en bas de page.", "after": "« puis celui du soldat mort en 1956 » et supprimer les deux points parasites.", "note": "Plus les deux « Émile » à accentuer.", "id": "ITEM-071", "chapter": "Monument aux morts & tailleurs de pierre", "img": "", "crop": "", "crop_cap": ""}, {"p": 82, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Espace avant virgule « Emile MAILLET , » et « Notre-Dame-de-Paris »", "before": "« L’atelier avec Emile MAILLET , deux de ses enfants » ; « Notre-Dame-de-Paris ».", "after": "« L’atelier avec Émile MAILLET, deux de ses enfants » ; « Notre-Dame de Paris » (sans traits d’union).", "note": "Harmoniser la casse Maillet / MAILLET sur p. 82–83.", "id": "ITEM-072", "chapter": "Monument aux morts & tailleurs de pierre", "img": "", "crop": "", "crop_cap": ""}, {"p": 83, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Point final manquant après « Georges SALENDRE » + 6 « Emile » sans accent", "before": "« implanté et très reconnu dans la région lyonnaise : Georges SALENDRE » (pas de point final) ; « Photo Wikipédia et  famille MAILLET ».", "after": "Ajouter le point final après « Georges SALENDRE. » et passer « Emile » → « Émile » (×6).", "note": "Rapidement réglé.", "id": "ITEM-073", "chapter": "Monument aux morts & tailleurs de pierre", "img": "", "crop": "", "crop_cap": ""}, {"p": 84, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Accord « un syndicat de contribuables qui… déposèrent » + 4 doubles espaces", "before": "« se groupèrent en syndicat de contribuables qui, par la voix de leur président Léon GUILLERMET, déposèrent une plainte. »", "after": "« se groupèrent en un syndicat de contribuables qui, par la voix de son président, Léon GUILLERMET, déposa plainte. »", "note": "Harmoniser aussi « Émile Prost / Émile PROST » sur la page.", "id": "ITEM-074", "chapter": "Un maire en accusation (Émile Prost)", "img": "", "crop": "", "crop_cap": ""}, {"p": 85, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Minuscule « il » après « ? », « 25 / 000 » coupé, virgule devant « que », caution 520 000 F", "before": "« Que faisait le maire ? il empochait » ; « 25 » / « 000 francs » coupé sur 2 lignes ; « était telle, que » ; « révocation de sa légion d’honneur » ; caution de 520 000 F (pour 25 000 F détournés ?).", "after": "« ? Il empochait » ; espace insécable dans « 25 000 » ; « était telle que » ; « à la radiation de la Légion d’honneur » ; vérifier qu’il ne manque pas/n’y a pas un zéro de trop à 520 000 francs.", "note": "Le contrôle sur 520 000 F est juste une vigilance interne à vérifier par l’auteur.", "id": "ITEM-075", "chapter": "Un maire en accusation (Émile Prost)", "img": "", "crop": "", "crop_cap": ""}, {"p": 86, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« La vie à la ferme y est dure », accord « la famille… montent », espace avant point", "before": "« c'est \"les Granges\" . » ; « La vie à la ferme y est dure » ; « la famille BONNET, Zoé sœur de mon père, son mari Gaby et leurs enfants, montent » ; phrase en style d’intertitre bleu « Cette ferme appartient… ».", "after": "« « les Granges ». » ; « La vie à la ferme est dure » ; « Zoé, sœur de mon père, son mari Gaby BONNET et leurs enfants montent » ; remettre la phrase bleue en corps de texte.", "note": "Respecte totalement la voix du témoignage de Marcel Jacquand.", "id": "ITEM-076", "chapter": "14 juillet 1944 aux Granges", "img": "", "crop": "", "crop_cap": ""}, {"p": 87, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Accord « Gaby suivi de… arrivent », « Cachés… c’est », « bouche: » et « !! »", "before": "« Gaby suivi de mon père et de Pierre arrivent… \"Voilà les Boches !\". » ; « \"Vite, sauvez-vous tous !!\" » ; « Cachés dans la forêt, c'est l'attente angoissante pour mes parents. » ; « bouche: ».", "after": "« Gaby, mon père et Pierre arrivent tout affolés en criant : « Voilà les Boches ! » » ; « « Vite, sauvez-vous tous ! » » ; « Cachés dans la forêt, mes parents vivent une attente angoissante. » ; « bouche : ».", "note": "Corrige quatre petites maladresses sans toucher à l’émotion du récit.", "id": "ITEM-077", "chapter": "14 juillet 1944 aux Granges", "img": "", "crop": "", "crop_cap": ""}, {"p": 88, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« Agé » sans accent, virgule manquante et référence livre Jeanjacquot", "before": "« surnommé \" Loulou \". Agé de 25 ans » ; « par leur secours moral et matériel aideront » ; « Pierre-G JEANJACQUOT dans les \"Vagabonds de l’honneur 1-Clandestinité\" ».", "after": "« surnommé « Loulou ». Âgé de 25 ans » ; « , par leur soutien moral et matériel, aideront » ; « Pierre-G. JEANJACQUOT dans *Les Vagabonds de l’honneur*, t. 1 : *Clandestinité* ».", "note": "Nettoie bien la fin du témoignage.", "id": "ITEM-078", "chapter": "14 juillet 1944 aux Granges", "img": "", "crop": "", "crop_cap": ""}, {"p": 89, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« celles des fleurs » (singulier), « Libération / Occupation » et « Mondiale »", "before": "« Seconde Guerre Mondiale » ; « Après la libération » / « A la libération, après les années d’occupation » ; « De grandes fêtes comme celles des fleurs, le festival… toutes rassemblaient ».", "after": "« Seconde Guerre mondiale » ; « À la Libération, après les années d’Occupation » ; « De grandes manifestations — la fête des fleurs, le festival de musique… — rassemblaient une foule nombreuse. »", "note": "Attention : « Première Guerre mondiale » est bien en minuscule 4 lignes plus bas.", "id": "ITEM-079", "chapter": "Solidarité et associations", "img": "", "crop": "", "crop_cap": ""}, {"p": 91, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Mot oublié « en 1990 », « l’Echo du Lange » (×2) et page déséquilibrée", "before": "« Comité de Fleurissement de Martignat 1990 » ; « l’Echo du Lange » (×2) ; « la gaule du Lange » ; grande moitié droite blanche.", "after": "« Comité de fleurissement de Martignat en 1990 » ; « L’Écho du Lange » ; « La Gaule du Lange » ; éventuellement passer la liste sur 2 colonnes ou agrandir la photo.", "note": "Note : la fanfare et la chorale portent toutes deux le nom « L’Écho du Lange » — normal si c’est bien le cas localement.", "id": "ITEM-080", "chapter": "Solidarité et associations", "img": "", "crop": "", "crop_cap": ""}, {"p": 94, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Dernière ligne de texte collée à l’onglet du folio 94", "before": "« parcelles communales et privées. » touche le pavé bleu 94.", "after": "Remonter le bloc texte de ~5 mm (ou alléger d’une ligne les deux répétitions du haut de page).", "note": "Évite un écrasement visuel en bas de page.", "id": "ITEM-081", "chapter": "Mutation du paysage", "img": "", "crop": "", "crop_cap": ""}, {"p": 95, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Préposition « à » oubliée, « mélèzes / sapin », « espèce endémique » et espace « … ) »", "before": "« l’espèce endémique qu’est le scolyte » ; « aux coupes massives des arbres attaqués et leur remplacement… (mélèzes, sapin de Céphalonie, sapin de Bornmüller, cèdre de l'Atlas… ). »", "after": "« espèce indigène » ; « et à leur remplacement… (mélèze, sapin de Céphalonie, sapin de Bornmüller, cèdre de l’Atlas…). » ; « années 1950 ».", "note": "Quatre petits correctifs très propres.", "id": "ITEM-082", "chapter": "Mutation du paysage", "img": "", "crop": "", "crop_cap": ""}, {"p": 97, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Légendes p. 97, 99, 101 coincées dans le pli de reliure (gauche) + non harmonisées", "before": "Sur les pages impaires 97, 99 et 101 (reliure à gauche !), les légendes blanches sont collées à gauche, avec 3 tournures différentes (« 70 ans plus tard », « après 70 ans », « 70 ans plus tard à Evron ») et rien sur les p. 96, 98, 100.", "after": "Déplacer les légendes côté droit (bord extérieur) et les harmoniser (ex. « Sud du village – années 1950 / aujourd’hui », « Nord du village… », « Évron… »).", "note": "Indispensable pour que les légendes ne disparaissent pas dans le pli de la reliure !", "id": "ITEM-083", "chapter": "Mutation du paysage", "img": "", "crop": "", "crop_cap": ""}, {"p": 104, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Photo basse mordue par le folio 104 + « visible par la voie douce »", "before": "Le pavé folio 104 mord dans la photo du bas ; texte : « Cet espace est visible par la voie douce » ; point orphelin « . ».", "after": "Remonter/réduire légèrement la photo de 6 mm ; « visible depuis la voie douce » ; supprimer le point orphelin.", "note": "Corrige à la fois la maquette et la tournure.", "id": "ITEM-084", "chapter": "Sur les rives du Lange", "img": "", "crop": "", "crop_cap": ""}, {"p": 105, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« entre 1918-1919 », « incendie (fréquents) », « en chêne, arbres », « dent de scie »", "before": "« construit en bois entre 1918-1919 » ; « en cas d’incendie (fréquents dans cette activité) » ; « en chêne, arbres provenant… » ; « reconnaissable par ses toits en dent de scie ».", "after": "« en 1918-1919 » ; « en cas d’incendie (risque fréquent dans cette activité) » ; « en chêne provenant de la forêt de Seillon » ; « reconnaissable à ses toits en dents de scie ».", "note": "Quatre petites fautes grammaticales sur la même page.", "id": "ITEM-085", "chapter": "Sur les rives du Lange", "img": "", "crop": "", "crop_cap": ""}, {"p": 110, "prio": 2, "cat": "Orthotypo", "src": "Gemini", "title": "« ESPERANCE DE MARTIGNAT » sans accent et « 1969 » serré sur le folio 110", "before": "« ESPERANCE DE MARTIGNAT 1969 » juste contre le pavé 110.", "after": "« ESPÉRANCE DE MARTIGNAT » et remonter le bloc de 3–4 mm.", "note": "Supprimer aussi le point orphelin « . » sur p. 107–110.", "id": "ITEM-086", "chapter": "Vie au village (Indicateurs Fournier)", "img": "", "crop": "", "crop_cap": ""}, {"p": 111, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Sujet erroné « porte la mention » + mélange de deux types de guillemets", "before": "« Un document consacré au patrimoine de Martignat la décrit comme une croix « sur un tertre » et porte la mention : \"Jubilé et mission 1901\". »", "after": "« Un document consacré au patrimoine de Martignat la décrit comme une croix « sur un tertre » portant la mention : « Jubilé et mission 1901 ». »", "note": "Corrige à la fois le sens (c’est la croix qui porte la mention) et les guillemets.", "id": "ITEM-087", "chapter": "Les croix de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 112, "prio": 2, "cat": "Coherence", "src": "Claude & Gemini", "title": "« Trois siècles » entre 1660 et 1901 + « Crétenet / CRETENET » + « Evron » (×3)", "before": "« Jacques Crétenet » puis « CRETENET » (sans accent) la phrase suivante ; « Trois siècles séparent donc les deux évènements » (1660→1901 = 241 ans) ; « Evron » ×3.", "after": "« Jacques CRÉTENET » puis « CRÉTENET » ; « Près de deux siècles et demi séparent… » ; « Évron » ×3.", "note": "Noter aussi que la photo « Fontaine d’Évron » est à 89 DPI (repartir de la photo originale dans Publisher).", "id": "ITEM-088", "chapter": "Les croix de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 113, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "« veille et protège les habitants », « la vierge » sans majuscule, « Eglises » et folio 113", "before": "« qui veille et protège les habitants » (zeugme) ; « comme la vierge et les croix » ; « séparation des Eglises » ; « Elle [la propriété ?] a été remplacée » ; encadré mordu par le folio 113.", "after": "« qui veille sur les habitants situés en contrebas et les protège » ; « comme la statue de la Vierge » ; « des Églises » ; « La fabrique a alors été remplacée » ; remonter l’encadré de 4 mm.", "note": "Rendra cette très belle page irréprochable.", "id": "ITEM-089", "chapter": "Les croix de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 114, "prio": 2, "cat": "Coherence", "src": "Claude & Gemini", "title": "Titre « Mairie et Fruitières » ≠ Sommaire « Les bâtiments communaux » + « postes »", "before": "Titre « Mairie et Fruitières » (au Sommaire p. 2 : « Les bâtiments communaux ») ; « mairie, postes, salle des fêtes » ; « classe des garçons et des filles ».", "after": "Aligner le titre sur le Sommaire (ou « Mairie et fruitières » partout) ; « mairie, poste, salle des fêtes » ; « classes des garçons et des filles ».", "note": "Un des plus gros écarts de titre du livre.", "id": "ITEM-090", "chapter": "Mairie et fruitières", "img": "", "crop": "", "crop_cap": ""}, {"p": 117, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Virgule suivie d’une majuscule « 1893, Le local » + « Evron » (×2) + point orphelin", "before": "« construite de 1891 à 1893, Le local servait… » ; « Evron » ×2 ; point isolé « . » au milieu de la page.", "after": "« construite de 1891 à 1893. Le local servait… » ; « Évron » ×2 ; supprimer le point orphelin.", "note": "Noter aussi « vallée de Lange » (p. 116–117) vs « du Lange » (garder si c’est le nom exact de la laiterie).", "id": "ITEM-091", "chapter": "Mairie et fruitières", "img": "", "crop": "", "crop_cap": ""}, {"p": 118, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Plages de siècles au singulier (×5) et pléonasme « À partir de… en déduisent »", "before": "« A partir des archives… les scientifiques en déduisent » ; « (Ier - IIIe siècle) », « (IVe - VIIIe siècle) », « (IXe - XIIIe siècle) », « Petit Âge Glaciaire (XIVe - mi XIXe siècle) », « (XXe - XXIe siècle) ».", "after": "« À partir des archives… les scientifiques déduisent [ou : reconstituent] » ; mettre « siècles » au pluriel (ou tiret sans espaces) et « Petit Âge glaciaire (XIVe–mi-XIXe siècles) ».", "note": "Uniformise proprement les cinq périodes climatiques.", "id": "ITEM-092", "chapter": "Climat et évènements climatiques", "img": "", "crop": "", "crop_cap": ""}, {"p": 120, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Deux fautes de syntaxe : « s’est vue recouvrir » et phrase sans verbe principal", "before": "« la place Bellecour de Lyon s’est vue recouvrir de plus d’un mètre d’eau. » ; « Plus proche de nous et mieux documentée, celle du 13 au 18 février 1990 qui a donné lieu à un arrêté… »", "after": "« la place Bellecour, à Lyon, s’est vue recouverte [ou : est recouverte] de plus d’un mètre d’eau. » ; « Plus proche de nous et mieux documentée, la crue du 13 au 18 février 1990 a donné lieu à un arrêté… »", "note": "Il suffit de retirer le « qui » dans la seconde phrase.", "id": "ITEM-093", "chapter": "Climat et évènements climatiques", "img": "", "crop": "", "crop_cap": ""}, {"p": 124, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Scans de l’abbé Perret rognés à droite + marqueurs « …. » dans la marge", "before": "Les 3 extraits scannés sont légèrement rognés au bord droit (« habillée », « mois », « commence » coupés) et séparés par « …. » (4 points) décalés à gauche.", "after": "Recadrer un peu plus large les scans si possible, et remplacer « …. » par un « […] » centré entre les extraits. Corriger aussi « LE PROGRES » → « LE PROGRÈS » et « Voilà ce qu’écrit » → « Voici ce qu’écrit ».", "note": "Version réunie, blanchie et nettoyée avec marqueurs […] centrés prête dans images_retouchees/p124_extraits_abbe_perret_reunis_nettoyes_300dpi.png !", "id": "ITEM-094", "chapter": "Climat et évènements climatiques", "img": "images_retouchees/p124_extraits_abbe_perret_reunis_nettoyes_300dpi.png", "crop": "", "crop_cap": ""}, {"p": 139, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Faute d’accord « anime » → « animent » et « leurs mémoires » → « leur mémoire »", "before": "« ouvert leurs portes et leurs mémoires » ; « Préserver cette mémoire collective, la comprendre et la transmettre anime chacune de ces personnes. » ; « un grand merci ! » (minuscule).", "after": "« ouvert leurs portes et leur mémoire » ; « … animent chacune de ces personnes » (ou « : voilà ce qui anime… ») ; « Un grand merci ! » ; remplacer « & » par « et ».", "note": "Les Remerciements méritent d’être impeccables.", "id": "ITEM-095", "chapter": "Remerciements", "img": "", "crop": "", "crop_cap": ""}, {"p": 140, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "title": "Lisibilité et mise en forme des Références (corps 7 pt italique, noms de fichiers, URL)", "before": "Texte en 7 pt italique serré sur vert anis ; noms de fichiers bruts avec underscores (« 1936_02_27_LE NOUVEAU JOURNAL », « PETITDAUPHINE » → *Le Petit Dauphinois* ?) ; URL encodées (« T%C3%A9l%C3%A9phone ») ; « telma.irht.cnrs.fr/pour » ; « de Emile LONGIN –1898 » ; « DEBOMBOURG,1858 » ; « lui-même , » ; « Le corps de sapeurs-pompiers » ; « Portail IGN - IGN ».", "after": "Passer idéalement en 8 pt romain (ou sur fond blanc) ; regrouper les journaux 1936 proprement par titre et dates ; corriger les accents/espaces (« d’Émile LONGIN – 1898 », « corps des sapeurs-pompiers », « lui-même, ») et décoder les URL Wikipédia.", "note": "Si le manque de place empêche de refaire toute la mise en page, corriger au minimum les coquilles listées en Priorité 1 + « d’Émile LONGIN » et les espaces manquantes.", "id": "ITEM-096", "chapter": "Références", "img": "", "crop": "", "crop_cap": ""}, {"p": 141, "prio": 2, "cat": "Coquille", "src": "Claude & Gemini", "title": "Coordination bancale et formule « conseil municipal sortant ou nouvellement élu »", "before": "« soutenue par l'ensemble du conseil municipal, qu'il soit sortant ou nouvellement élu » ; « dont l’accueil a été tout simplement exceptionnel et nous les en remercions » ; « veuillez bien nous les pardonner ».", "after": "« soutenue par l’ensemble des élus, sortants comme nouvellement élus » ; « dont l’accueil a été exceptionnel : nous les en remercions chaleureusement » ; « veuillez nous les pardonner et n’hésitez pas à nous les signaler ».", "note": "Mettre aussi *Martignat Info* en italique sur les 3 occurrences (seule la 1re l’est actuellement).", "id": "ITEM-097", "chapter": "25 ans de Martignat Info", "img": "", "crop": "", "crop_cap": ""}, {"p": 9, "prio": 2, "cat": "Coherence", "src": "Claude", "title": "Cohérence interne à vérifier : résumé Séverine (p. 9) vs chapitre complet (p. 43)", "before": "p. 9 : elle « épouse un seigneur local qui s’avère être un ancien voleur » et se suicide « pour éviter le déshonneur ». p. 43 : un aventurier usurpe l’identité d’un noble, et son père exige qu’elle entre au couvent.", "after": "Rapprocher d’une phrase le résumé de la p. 9 du récit détaillé de la p. 43 (facultatif, à l’appréciation de l’auteur).", "note": "Point de cohérence interne purement éditorial (aucune recherche externe).", "id": "ITEM-098", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 30, "prio": 2, "cat": "Coherence", "src": "Claude", "title": "Cohérence interne à vérifier : église détruite en 1637 (p. 30) vs église du XVe (p. 31)", "before": "p. 30 : en 1636–1637 « l’ancienne église, alors placée sous le vocable de Saint-Blaise, fut détruite ». p. 31 : « Au XVe siècle déjà, une nouvelle église avait été édifiée… Après les destructions du XVIIe siècle, elle demeura le principal lieu de culte ».", "after": "Ajouter éventuellement quelques mots pour préciser qu’elle fut partiellement reconstruite ou que les deux phrases concernent deux édifices distincts.", "note": "À apprécier par l’auteur.", "id": "ITEM-099", "chapter": "L’église Saint-Maurice", "img": "", "crop": "", "crop_cap": ""}, {"p": 67, "prio": 2, "cat": "Coherence", "src": "Claude", "title": "Cohérence interne à vérifier : école de 1841 (p. 15) vs « premières écoles » lois Ferry (p. 67)", "before": "p. 15 mentionne une école communale de garçons dès 1833–1841 (loi Guizot) ; p. 67 indique « les premières écoles publiques apparaissent dans le sillage des lois de Jules Ferry (1881-1882) ».", "after": "Nuancer p. 67 : « l’école publique gratuite, laïque et obligatoire s’impose dans le sillage des lois de Jules Ferry ».", "note": "Évite un léger décalage entre p. 15 et p. 67.", "id": "ITEM-100", "chapter": "L’école publique à Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 105, "prio": 2, "cat": "Coherence", "src": "Claude", "title": "Cohérence interne à vérifier : scierie SAVE en 1918 vs délibération d’achat de 1922", "before": "p. 105 : « En 1918, les établissements SAVE et REICHLING s’installent… » (et légende : « construit en 1918-1919 »), puis : « Dans la délibération du 21 janvier 1922, l’accord est donné pour que M. SAVE achète le terrain et construise son usine. »", "after": "Si c’est une régularisation ou un second bâtiment, un mot de précision lèvera le doute du lecteur attentif.", "note": "À l’appréciation de l’auteur.", "id": "ITEM-101", "chapter": "Sur les rives du Lange", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "Harmonisation globale des guillemets (« … »), apostrophes (’) et tirets (–)", "before": "156 guillemets droits \" \" (vs 3 paires « »), 507 apostrophes droites ' (vs 804 courbes ’), 105 traits d’union « - » (vs 21 tirets « – ») et 104 doubles espaces.", "after": "Si le temps le permet : lancer un Rechercher-Remplacer pour supprimer les doubles espaces («   » → «  ») et passer en apostrophes courbes et guillemets français « … ».", "note": "Point typographique de finition : peut tout à fait être laissé en l’état si les délais sont courts !", "id": "ITEM-102", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "Harmonisation des crédits photo (espace après initiale) et des polices Calibri", "before": "Absence d’espace après l’initiale (« D.BEJANNIN », « M.SEBELLIN », « Y.LOCATELLI »), alternance « photo / Photo », et 10 pages de légendes en Calibri-Italic au lieu de Century Gothic-Italic (p. 47, 75, 89, 107–112, 118).", "after": "Harmoniser en « – Photo D. BEJANNIN » en Century Gothic Italique si vous faites une passe sur les légendes.", "note": "Finition esthétique : très discret pour la plupart des lecteurs.", "id": "ITEM-103", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "Casse des patronymes, majuscules de fonctions/institutions et titres d’ouvrages", "before": "Quelques patronymes en minuscules (Louis Moreau p. 5, Jules Ferry p. 15, André Mathiez p. 17, Henri Romans-Petit p. 18, Patrice Landry p. 22, Albert Faivre p. 47, Louis Guillot p. 50, Claude Bergeron / Jean-Pierre Crépel p. 73) ; majuscules sur Seigneur, Suzerain, Roi, Duc, Zone Libre, Parti Radical ; titres de journaux/livres entre guillemets au lieu de l’italique.", "after": "Optionnel : uniformiser tous les patronymes en CAPITALES (ou tous en minuscules), retirer les majuscules de titres/fonctions et mettre en italique les noms de livres et journaux.", "note": "Règles de l’Imprimerie nationale — parfaitement facultatif pour un hors-série associatif/municipal.", "id": "ITEM-104", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Uniformisation des temps verbaux et allègement des adverbes d’emphase", "before": "Certains chapitres alternent présent, passé composé, imparfait, passé simple et futur historique (ex. p. 11, 14, 16, 18, 28, 32, 39, 47, 57, 75, 85, 87, 105, 115, 122) ; quelques adverbes reviennent souvent (« définitivement » ×8, « tout simplement », « idéalement placée »).", "after": "Optionnel : choisir un temps directeur par chapitre (le présent de narration déjà majoritaire fonctionne très bien !) et alléger quelques redites.", "note": "Le ton actuel est vivant et chaleureux : ne retoucher que si vous en avez envie.", "id": "ITEM-105", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 0, "prio": 3, "cat": "Maquette", "src": "Claude & Gemini", "title": "Couleur des onglets de folio et phrase d’introduction sur les illustrations IA", "before": "Les onglets de folio alternent entre bleu et olive sans règle évidente ; les illustrations IA sont bien créditées en légende.", "after": "Optionnel : harmoniser la couleur des onglets de folio (en gardant simplement un contraste clair/foncé selon le fond de page) et ajouter une petite note p. 4 ou p. 141 précisant que les illustrations « IA » sont des évocations artistiques.", "note": "Idée élégante suggérée par la relecture, totalement facultative.", "id": "ITEM-106", "chapter": "Transversal (tout le livre)", "img": "", "crop": "", "crop_cap": ""}, {"p": 3, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Mot de Mme le Maire : répétitions de « première », « histoire passée » et fin de phrase", "before": "5× « premier/première » en 5 lignes ; « Notre histoire passée » (pléonasme) ; « en passant par notre passé industriel et les airs de fanfare, tout comme un illustre bagnard… » ; « jusqu’à la Préhistoire avec les traces de dinosaures » (les dinosaures précèdent la Préhistoire humaine) ; doublon du nom Marilyn PECHOUX.", "after": "Suggestions douces : « Notre passé est souvent le socle… » ; « ou encore l’histoire d’un illustre bagnard… » ; « bien au-delà de la Préhistoire, jusqu’aux traces de dinosaures » ; « Martignat et d’Évron ».", "note": "À ne retoucher qu’avec l’accord de Mme le Maire bien entendu !", "id": "ITEM-107", "chapter": "Mot de Madame le Maire", "img": "", "crop": "", "crop_cap": ""}, {"p": 5, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Formulations p. 5 : « attester d’une présence », « se fit par les moines »", "before": "« attester précisément d’une présence humaine… tombes burgondes » ; « que l’évangélisation de la vallée se fit dès les Ve et VIe siècles par les moines » ; « (Ier au IIIe siècle) ».", "after": "« attester précisément une présence humaine… de sépultures » ; « l’évangélisation de la vallée s’est très probablement faite dès les Vᵉ et VIᵉ siècles grâce aux moines » ; « (du Iᵉʳ au IIIᵉ siècle) ».", "note": "Finitions stylistiques.", "id": "ITEM-108", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 6, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Triple « pouvoir », « Elle laisse à penser » et format de date en légende", "before": "« autour de deux pouvoirs : le pouvoir religieux et le pouvoir seigneurial » ; « Elle laisse à penser » ; « ce 1er document » ; « 21/09/854 », « 100% ».", "after": "« autour de deux pouvoirs : religieux et seigneurial » ; « Cette concession laisse penser » ; « ce premier document » ; « 21 septembre 854 », « 100 % ».", "note": "Micro-finitions.", "id": "ITEM-109", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 7, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Répétition « puissante » et « baronnie / famille » + « Evrard »", "before": "« puissante baronnie… une puissante famille » ; « Evrard » (×2) ; « Pour être complet, il existait… c’était » ; « Aspremont » (graphie de 1668 vs Apremont p. 60/124).", "after": "« Évrard » ; « dans l’orbite de la baronnie de Thoire-Villars, puissante famille… » ; « Signalons enfin une troisième maison forte à Nerciat… ».", "note": "Finition de style.", "id": "ITEM-110", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 8, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« frères ouvriers », triple « affrontent » et répétition « aménagement »", "before": "« Leurs frères ouvriers » ; « aménagement… explication de l’aménagement » ; « s’affrontent… théâtre d’affrontements… 3 000 combattants s’affrontent ».", "after": "Vérifier « frères convers » ; « théâtre de combats d’une violence extrême. Plus de 3 000 soldats s’y opposent » (noter aussi l’écart mineur avec le total 2 750–2 900 détaillé p. 38).", "note": "Optionnel.", "id": "ITEM-111", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 10, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Triple passif Cassini, « St Claude » et « ce différend / l’éteindre »", "before": "« a été réalisée / ont été publiées / a été terminée » ; « Abbayes de St Claude » ; « pour régler ce différend. Il faudra près de deux siècles pour l’éteindre. »", "after": "« abbayes de Saint-Claude » ; « pour y mettre fin » ; alléger l’immense vague d’enthousiasme général.", "note": "Optionnel.", "id": "ITEM-112", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 11, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Anacoluthe « comme la majorité des communes, l’artisanat… » et « contraintes de »", "before": "« comme la majorité des communes du bassin oyonnaxien, l’artisanat local… » ; « pour créer les poudres à canon » ; « incitées ou contraintes de livrer ».", "after": "« comme dans la majorité des communes… » ; « fabriquer la poudre à canon » ; « incitées, voire contraintes, à livrer ».", "note": "Finitions de langue.", "id": "ITEM-113", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 12, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Temps « ravagea / est envahie », double « chargement » et « : Les Chats ! »", "before": "« ravagea la ville… la ville est envahie… un chargement de chats… libère son chargement… : Les Chats ! »", "after": "« ravage Saint-Claude… la ville est envahie… libère sa cargaison… : les Chats ! »", "note": "Optionnel.", "id": "ITEM-114", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 13, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« la Cluse », « 5 années », note « qui sévira en 1993 » et « quelques mois »", "before": "« la Cluse » ; « 5 années » ; « qui sévira en 1993 » ; « Quelques mois plus tard, il épouse… » (16 mois selon p. 58).", "after": "« La Cluse » ; « cinq années » ; « qui a sévi en 1993 » (ou « le faux médecin de l’affaire de 1993 »).", "note": "Optionnel.", "id": "ITEM-115", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 19, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Triple « définitivement » en 10 lignes", "before": "« quittent définitivement… est définitivement libéré… bascule définitivement ».", "after": "Supprimer ou remplacer deux des trois « définitivement » (ex. « est enfin libéré »).", "note": "Finition de style.", "id": "ITEM-116", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 20, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Répétitions dans le paragraphe « Voie douce »", "before": "« voie douce » (×3), « mobilité » (×3), « accessible » (×2), « encourage » (×2) en 8 lignes.", "after": "Alléger : « ouverte au public depuis l’été 2021. Cette piste goudronnée accueille piétons, cyclistes… Elle favorise les déplacements du quotidien tout en offrant un lieu de promenade apprécié. »", "note": "Ton légèrement plus historique et moins brochure.", "id": "ITEM-117", "chapter": "Martignat au fil des siècles", "img": "", "crop": "", "crop_cap": ""}, {"p": 21, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Introduire le sigle « (SDNO) », « -150 à -145 » et pronom « Il »", "before": "« la Société Des Naturalistes d’Oyonnax » (sans sigle, alors que « SDNO » est utilisé ensuite) ; « datées de -150 à -145 millions d’années. Il est d’un intérêt… » ; « en tous points ».", "after": "« la Société des naturalistes d’Oyonnax (SDNO) » ; « datent de 150 à 145 millions d’années. Ce site présente un intérêt… » ; « en tout point ».", "note": "Utile pour que le lecteur comprenne ce que signifie SDNO !", "id": "ITEM-118", "chapter": "Traces de dinosaures", "img": "", "crop": "", "crop_cap": ""}, {"p": 24, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "Graphie « allosaurus » (p. 24) et « sténéosaurus » (p. 25)", "before": "« d’allosaurus » (p. 24), « (sténéosaurus) » et « Un climat sympathique » (p. 25).", "after": "Soit franciser (« d’allosaures », « sténéosaure »), soit latin en italique avec majuscule (*Allosaurus*, *Steneosaurus*) ; « Un climat clément » (p. 25).", "note": "Finition scientifique.", "id": "ITEM-119", "chapter": "Traces de dinosaures", "img": "", "crop": "", "crop_cap": ""}, {"p": 26, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« Martignat-de-l’Ile » (sans circonflexe) et « désigner le propriétaire »", "before": "« On a formé le nom de lieu \"Martiniacum\" pour désigner le propriétaire terrien du domaine » ; « Martignat-de-l’Ile ou Martignat-sur-l’Ile ».", "after": "« pour désigner le domaine agricole de ce propriétaire » ; « Martignat-de-l’Île ou Martignat-sur-l’Île ».", "note": "Petite précision de sens très pertinente.", "id": "ITEM-120", "chapter": "Étymologie du nom de Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 28, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Anacoluthe « de forme rectangulaire, ses parois… », « Tombe n° 1 et n° 2 »", "before": "« La tombe n° 1 : de forme rectangulaire, ses parois… » ; « matériel funéraire » (vs « mobilier funéraire » tombes 2 et 3) ; « plus profondément… 40 cm de profondeur » ; « Tombe n° 1 et n° 2 ».", "after": "« de forme rectangulaire, elle présente des parois… » ; « mobilier funéraire » partout ; « Tombes n° 1 et n° 2 ».", "note": "Finition archéologique.", "id": "ITEM-121", "chapter": "Tombes burgondes", "img": "", "crop": "", "crop_cap": ""}, {"p": 31, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Légende du clocher sans point final et répétitions de « fut »", "before": "« Une originalité de l’église Saint-Maurice, le clocher est décalé par rapport au faîtage du toit et pivoté de 45 degrés »", "after": "« Originalité de l’église Saint-Maurice : le clocher est décalé par rapport au faîtage du toit et pivoté de 45°. »", "note": "Optionnel.", "id": "ITEM-122", "chapter": "L’église Saint-Maurice", "img": "", "crop": "", "crop_cap": ""}, {"p": 37, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Répétitions « Il se dit que », « gérer / gestion » et légende carte IGN", "before": "« Il se dit que » (×2) ; « gérer / gérées / gestion » ; « terre… peu dense » (« meuble ») ; légende « entre 1820 et 1866 en bleu clair, les zones inondables ».", "after": "« On raconte que… » ; légende : « Carte d’état-major (1820-1866). En bleu clair : les zones inondables, dont la combe dite de Veyment – Source : IGN ».", "note": "Optionnel.", "id": "ITEM-123", "chapter": "Combe de Veyment", "img": "", "crop": "", "crop_cap": ""}, {"p": 42, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Triple répétition de « durablement » sur la même page", "before": "« s’installer durablement », « marqué durablement une région », « marquera durablement le Bugey ».", "after": "Remplacer deux occurrences (ex. « toute une région », « laissera une empreinte profonde sur le Bugey »).", "note": "Optionnel.", "id": "ITEM-124", "chapter": "Les Joséphistes", "img": "", "crop": "", "crop_cap": ""}, {"p": 46, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« Dans l’Ancien Régime », « contribuables payant une contribution », « Par contre »", "before": "« Dans l’Ancien Régime » ; « contribuables payant une contribution » ; « Par contre » ; « De retour à la commune de Martignat » ; « IIe République » (vs « Troisième République » p. 47).", "after": "« Sous l’Ancien Régime » ; « payant un impôt » ; « En revanche » ; « À Martignat, redevenue autonome ».", "note": "Finition de style.", "id": "ITEM-125", "chapter": "Maires et élections communales", "img": "", "crop": "", "crop_cap": ""}, {"p": 50, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« Les deux postes réservés d’élus » et virgule après « biens nationaux »", "before": "« Les deux postes réservés d’élus au conseil municipal » ; « qualifiés de Biens Nationaux sont majoritairement vendus ».", "after": "« Les deux postes d’élus réservés au conseil municipal » ; « qualifiés de biens nationaux, sont majoritairement vendus ».", "note": "Optionnel.", "id": "ITEM-126", "chapter": "Évron, section de commune", "img": "", "crop": "", "crop_cap": ""}, {"p": 51, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Répétitions (4× « métiers à tisser » en 5 lignes, « activité/activités »)", "before": "« métiers à tisser » répété 4 fois en 5 lignes ; « implanter des mûriers ».", "after": "« planter des mûriers » ; « Leur mécanisation mit progressivement fin au tissage artisanal. »", "note": "Optionnel.", "id": "ITEM-127", "chapter": "Essor économique (XIXe–XXe)", "img": "", "crop": "", "crop_cap": ""}, {"p": 57, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Registre familier « vêtements plus stylés », « pas mal d’infortunes », « leaders »", "before": "« vêtements plus stylés », « Après pas mal d’infortunes », « l’un des leaders », « brise le verre » ; accroche « condamnée au bagne à Martignat ».", "after": "« vêtements plus élégants », « Après bien des revers », « l’un des meneurs », « brise la vitre » ; « qu’un habitant de Martignat aurait été condamné au bagne ».", "note": "Optionnel — le récit du bagnard est passionnant tel quel !", "id": "ITEM-128", "chapter": "Un bagnard à Martignat ?", "img": "", "crop": "", "crop_cap": ""}, {"p": 58, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« Archives de l’AIN » en capitales + style « fréquentation d’usage / en mairie »", "before": "« Ce sera le lien qui permettra une fréquentation d’usage » ; « Un mariage en mairie de Martignat… célébrera cette union » ; « Archives de l’AIN ».", "after": "« Ce goût commun les rapproche » ; « Ils se marient à la mairie de Martignat le 1er mai 1839 » ; « Archives de l’Ain ».", "note": "Optionnel.", "id": "ITEM-129", "chapter": "Un bagnard à Martignat ?", "img": "", "crop": "", "crop_cap": ""}, {"p": 60, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Cascade de « de » (« droit du sixième du produit de l’exploitation de la forêt »)", "before": "« Le jugement valide qu’Evron conserve son droit du sixième du produit de l’exploitation de la forêt » ; « M. GRANDCLEMENT ».", "after": "« Le jugement confirme le droit d’Évron au sixième des produits tirés de l’exploitation forestière » ; « M. GRANDCLÉMENT ».", "note": "Optionnel.", "id": "ITEM-130", "chapter": "Procès pour les droits à la forêt", "img": "", "crop": "", "crop_cap": ""}, {"p": 66, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« Après l’explosion de l’industrie… » dans le chapitre des pompiers", "before": "« Après l’explosion de l’industrie de la plasturgie dans la vallée d’Oyonnax » ; « feux de cheminées ».", "after": "« Avec l’essor rapide de la plasturgie… » ; « feux de cheminée ».", "note": "Petit clin d’œil éditorial pour éviter le double sens involontaire chez les pompiers !", "id": "ITEM-131", "chapter": "Sapeurs-pompiers", "img": "", "crop": "", "crop_cap": ""}, {"p": 72, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Phrase de conclusion sur l’école un peu longue", "before": "« l’histoire des écoles de Martignat illustre… tout en restant un pilier de la vie sociale » (« restant » renvoie à « l’histoire » plutôt qu’aux écoles).", "after": "« … jusqu’aux écoles actuelles, qui demeurent un pilier de la vie sociale et culturelle de la commune. »", "note": "Optionnel.", "id": "ITEM-132", "chapter": "L’école publique à Martignat", "img": "", "crop": "", "crop_cap": ""}, {"p": 73, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "« Oyonnax– La Cluse » / « La Cluse - Oyonnax » et « ligne des hirondelles »", "before": "Espace manquante avant « – » ; « Hirondelles » tantôt avec majuscule tantôt sans ; « Train \"Picasso\" » ; « 100 Trains ».", "after": "« Oyonnax – La Cluse » ; « ligne des Hirondelles » ; « Autorail « Picasso » » ; *100 trains qui ont changé la France* – *La Vie du rail*.", "note": "Optionnel.", "id": "ITEM-133", "chapter": "1885, le train arrive", "img": "", "crop": "", "crop_cap": ""}, {"p": 74, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Mot « gare » répété 5 fois en 3 lignes (et 4e mention du 16 mai 1885)", "before": "« La gare de Martignat / La gare de Martignat a ouvert le 16 mai 1885. Elle a d’abord été une gare de 3e classe… sans chef de gare… statut de gare ».", "after": "« Ouverte le 16 mai 1885 en 3e classe du PLM, elle est temporairement rétrogradée en simple halte en 1888 avant de retrouver son statut initial le 24 juin 1924. »", "note": "Optionnel.", "id": "ITEM-134", "chapter": "1885, le train arrive", "img": "", "crop": "", "crop_cap": ""}, {"p": 75, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Double « pour » et phrases courtes en escalier", "before": "« pour les travaux de modernisation… pour un accès TGV » ; « des cars de substitution existent » ; « Bourg-en-Bresse / Brion et Oyonnax ».", "after": "« dans le cadre des travaux… destinés à l’accès TGV » ; « assurent la desserte » ; « Bourg-en-Bresse, Brion et Oyonnax ».", "note": "Optionnel.", "id": "ITEM-135", "chapter": "1885, le train arrive", "img": "", "crop": "", "crop_cap": ""}, {"p": 76, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "« Les années 30 » → « Les années 1930 »", "before": "Intertitre « Les années 30 » (partout ailleurs sur 4 chiffres : années 1950, 1960, 1970, 2000). Idem « années 50 » p. 94–95.", "after": "« Les années 1930 » (et « années 1950 » p. 94–95).", "note": "Optionnel.", "id": "ITEM-136", "chapter": "La téléphonie & La Poste", "img": "", "crop": "", "crop_cap": ""}, {"p": 92, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "« St Maurice », « d’Evron » et « comité des fêtes »", "before": "« Fête de la St Maurice le 3e week-end de  septembre, le vendredi soir au hangar d’Evron »", "after": "« Fête de la Saint-Maurice, le 3e week-end de septembre : le vendredi soir au hangar d’Évron et le défilé des enfants déguisés ».", "note": "Optionnel.", "id": "ITEM-137", "chapter": "Solidarité et associations", "img": "", "crop": "", "crop_cap": ""}, {"p": 93, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "« 2500 » sans espace, « Sou des Ecoles » et « sous supervision »", "before": "« près de 2500 bâtiments » (vs « 1 000 » au-dessus) ; « Sou des Ecoles » ; « sous supervision ».", "after": "« près de 2 500 bâtiments » ; « Sou des Écoles » ; « sous encadrement technique ».", "note": "Optionnel.", "id": "ITEM-138", "chapter": "Solidarité et associations", "img": "", "crop": "", "crop_cap": ""}, {"p": 102, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« voie express 2 x 2 voies », « revoit sa copie » et double « Cette situation »", "before": "« d’une voie express 2 x 2 voies » ; « l’État revoit sa copie » ; « Cette situation… Cette situation… » ; p. 103 : « Construit… le chantier », « 200 camions quotidiens », « aux locaux ».", "after": "« celle d’une voie express à 2 × 2 voies » ; « révise son projet » ; p. 103 : « Mené… le chantier », « 200 camions par jour », « aux collectivités locales ».", "note": "Optionnel.", "id": "ITEM-139", "chapter": "Autoroute A404", "img": "", "crop": "", "crop_cap": ""}, {"p": 106, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Ruptures de temps, « divers et variés », « Suite au décès » et « auto puis moto »", "before": "« liteaux…, » ; « divers et variés » ; « stoppèrent » ; « Suite au décès » ; « répareront… se succéderont » ; « mécanique auto puis moto » ; « dent de scie ».", "after": "« liteaux » ; « variés » ; « ont mis fin à » ; « À la suite du décès » ; « réparent… se succèdent » ; « automobile, puis moto » ; « dents de scie ».", "note": "Optionnel.", "id": "ITEM-140", "chapter": "Sur les rives du Lange", "img": "", "crop": "", "crop_cap": ""}, {"p": 107, "prio": 3, "cat": "Orthotypo", "src": "Claude & Gemini", "title": "Italique sur « L’Indicateur FOURNIER » (p. 107–110) et « sa Traction » (p. 109)", "before": "« L’indicateur FOURNIER » (p. 107–110) ; « sa traction » et « avec pompe à essence » (p. 109).", "after": "*L’Indicateur FOURNIER* ; « sa Traction » ; « avec une pompe à essence ».", "note": "Optionnel.", "id": "ITEM-141", "chapter": "Vie au village (Indicateurs Fournier)", "img": "", "crop": "", "crop_cap": ""}, {"p": 116, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "« accueil… vers les zones rurales », « lait exploité » et « 3 appartements »", "before": "« accueil thérapeutique des enfants vers les zones rurales » ; « lait… exploité par la laiterie » ; « 3 appartements » ; « A partir de ».", "after": "« en zone rurale » ; « transformé par la laiterie » ; « trois appartements » ; « À partir de ».", "note": "Optionnel.", "id": "ITEM-142", "chapter": "Mairie et fruitières", "img": "", "crop": "", "crop_cap": ""}, {"p": 122, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Répétition « le mois… l’un des mois », « -20 °C » et « Episode neigeux »", "before": "« le mois de février 1956 reste l’un des mois les plus froids » ; « -20 °C » ; « Episode neigeux » ; rupture « a compté / il fallut ».", "after": "« février 1956 reste l’un des mois les plus froids » ; « −20 °C » ; « Épisode neigeux » ; « il a fallu déneiger certains toits ».", "note": "Optionnel.", "id": "ITEM-143", "chapter": "Climat et évènements climatiques", "img": "", "crop": "", "crop_cap": ""}, {"p": 124, "prio": 3, "cat": "Style", "src": "Claude & Gemini", "title": "Répétition « L’été 2026 … au cours de l’été »", "before": "« L’été 2026 est le plus chaud jamais mesuré avec cinq épisodes caniculaires successifs au cours de l'été. »", "after": "Supprimer « au cours de l’été » en fin de phrase.", "note": "Très rapide.", "id": "ITEM-144", "chapter": "Climat et évènements climatiques", "img": "", "crop": "", "crop_cap": ""}, {"id": "ITEM-145", "p": 3, "prio": 2, "cat": "Maquette", "src": "Gemini", "chapter": "Mot de Madame le Maire", "title": "Portrait de Mme le Maire : fond studio harmonisé prêt à l’emploi (optionnel)", "before": "Le portrait est posé sur un rectangle blanc pur très tranchant sur le fond bleu foncé de la page.", "after": "Une version 300 DPI avec un fond studio bleu-gris doux et un fin filet blanc (sans aucune retouche du visage) est disponible si vous souhaitez l’utiliser.", "note": "Totalement optionnel — voir le comparatif Avant / Après dans l’onglet Images retouchées.", "img": "images_retouchees/p003_portrait_maire_fond_harmonise_300dpi.jpg", "crop": "apercus/avant_p003_portrait.jpg", "crop_cap": "Rendu actuel sur fond blanc rectangulaire"}, {"id": "ITEM-146", "p": 17, "prio": 2, "cat": "Maquette", "src": "Claude & Gemini", "chapter": "Martignat au fil des siècles", "title": "Coupures « L’industrie du peigne » et « Les Paniquards » nettoyées en 300 DPI", "before": "Deux coupures scannées autour de 124–127 DPI (légers filets noirs latéraux et bruit de fond sur « Les Paniquards »).", "after": "Deux versions nettoyées, blanchies et contrastées à 300 DPI (en conservant le surlignage vert sur Martignat) sont prêtes dans le dossier images_retouchees/.", "note": "Voir les comparatifs Avant / Après dans l’onglet Images retouchées.", "img": "images_retouchees/p017_coupure_les_paniquards_nettoyee_300dpi.png", "crop": "apercus/avant_p017_paniquards.jpg", "crop_cap": "Scan actuel « Les Paniquards » (127 DPI)"}];
+const GALLERY = [{"page": "p. 142 (4e de couv.)", "prio": 1, "dark_bg": true, "before": "apercus/avant_p142_logo.jpg", "after": "images_retouchees/p142_logo_martignat_detoure_pour_fond_bleu_300dpi.png", "file": "images_retouchees/p142_logo_martignat_detoure_pour_fond_bleu_300dpi.png", "title": "Logo Martignat détouré pour fond bleu foncé (300 DPI)", "desc": "Supprime le carré blanc opaque de la 4e de couverture : « MARTIGNAT » en blanc pur, turquoise rehaussé et fin halo blanc autour de l’emblème (identique à la 1re de couv.). Variante couleurs d’origine sur fond transparent aussi incluse dans le ZIP."}, {"page": "p. 26", "prio": 1, "dark_bg": false, "before": "apercus/avant_p026_martigniacus.jpg", "after": "images_retouchees/p026_illustration_IA_Martiniacum_300dpi.png", "file": "images_retouchees/p026_illustration_IA_Martiniacum_300dpi.png", "title": "Illustration IA corrigée : « MARTIGNIACUS » → « MARTINIACUM » (300 DPI)", "desc": "Seul le texte gravé sur le panneau en bois a été corrigé pour correspondre exactement au texte juste au-dessus (« Martiniacum »), en conservant le village et le style sépia à l’identique."}, {"page": "p. 119 (haut)", "prio": 1, "dark_bg": false, "before": "apercus/avant_p119_vents.jpg", "after": "images_retouchees/p119_weatherspark_vents_sans_curseur_300dpi.png", "file": "images_retouchees/p119_weatherspark_vents_sans_curseur_300dpi.png", "title": "Graphique WeatherSpark Vents — sans curseur « Maintenant » (300 DPI)", "desc": "Suppression propre du trait rouge vertical et de la mention « Maintenant » issus de la capture web, puis mise au net à 300 DPI."}, {"page": "p. 119 (bas)", "prio": 1, "dark_bg": false, "before": "apercus/avant_p119_temperatures.jpg", "after": "images_retouchees/p119_weatherspark_temperatures_sans_curseur_300dpi.png", "file": "images_retouchees/p119_weatherspark_temperatures_sans_curseur_300dpi.png", "title": "Graphique WeatherSpark Températures — sans curseur « Maintenant » (300 DPI)", "desc": "Suppression propre du trait rouge vertical et de la mention « Maintenant » issus de la capture web, puis mise au net à 300 DPI."}, {"page": "p. 61", "prio": 1, "dark_bg": false, "before": "apercus/avant_p061_memoire.jpg", "after": "images_retouchees/p061_memoire_douglas_nettoye_contraste_300dpi.png", "file": "images_retouchees/p061_memoire_douglas_nettoye_contraste_300dpi.png", "title": "Mémoire judiciaire Douglas — assemblé, blanchi et contrasté (300 DPI)", "desc": "Les deux scans (77 DPI) avaient un fond gris tacheté difficile à lire. Assemblage vertical propre, papier blanchi et encre renforcée sans altérer un seul caractère d’époque."}, {"page": "p. 4", "prio": 1, "dark_bg": false, "before": "apercus/avant_p004_progres.jpg", "after": "images_retouchees/p004_coupure_le_progres_amelioree_300dpi.png", "file": "images_retouchees/p004_coupure_le_progres_amelioree_300dpi.png", "title": "Coupure de presse Le Progrès — nettoyée et contrastée (300 DPI)", "desc": "Suppression du fragment « 97. » en haut à gauche, netteté et contraste renforcés (était à 73 DPI dans le PDF)."}, {"page": "p. 18", "prio": 1, "dark_bg": false, "before": "apercus/avant_p018_abeille.jpg", "after": "images_retouchees/p018_coupure_abeille_bugey_nettoyee_300dpi.png", "file": "images_retouchees/p018_coupure_abeille_bugey_nettoyee_300dpi.png", "title": "Coupure L’Abeille du Bugey — restaurée haute netteté (300 DPI)", "desc": "Blanchiment du fond papier et renforcement net de la typographie d’époque (était à 101 DPI)."}, {"page": "p. 56", "prio": 1, "dark_bg": false, "before": "apercus/avant_p056_partition_ombre.jpg", "after": "images_retouchees/p056_partition_chats_propre_sans_ombre_300dpi.jpg", "file": "images_retouchees/p056_partition_chats_propre_sans_ombre_300dpi.jpg", "title": "Partition « Marche des Chats » — propre sans l’ombre 38 DPI (300 DPI)", "desc": "Extraite directement de votre superbe photo native (6000 × 4000 px), sans l’ombre portée PNG 38 DPI de Publisher qui débordait du format."}, {"page": "p. 124", "prio": 2, "dark_bg": false, "before": "apercus/avant_p124_perret.jpg", "after": "images_retouchees/p124_extraits_abbe_perret_reunis_nettoyes_300dpi.png", "file": "images_retouchees/p124_extraits_abbe_perret_reunis_nettoyes_300dpi.png", "title": "Extraits abbé Perret (1870) — réunis, blanchis avec […] centrés (300 DPI)", "desc": "Les 3 extraits scannés sont débarrassés de leurs cadres noirs, du bruit gris et de la demi-ligne coupée en haut du 3e extrait, puis réunis proprement avec des […] centrés (soulignements rouges authentiques préservés)."}, {"page": "p. 17 (haut)", "prio": 2, "dark_bg": false, "before": "apercus/avant_p017_peigne.jpg", "after": "images_retouchees/p017_extrait_industrie_peigne_300dpi.png", "file": "images_retouchees/p017_extrait_industrie_peigne_300dpi.png", "title": "Encadré « L’industrie du peigne » — mise au net 300 DPI", "desc": "Contraste et netteté renforcés à 300 DPI en conservant le surlignage vert sur « Martignat, 50 »."}, {"page": "p. 17 (bas)", "prio": 2, "dark_bg": false, "before": "apercus/avant_p017_paniquards.jpg", "after": "images_retouchees/p017_coupure_les_paniquards_nettoyee_300dpi.png", "file": "images_retouchees/p017_coupure_les_paniquards_nettoyee_300dpi.png", "title": "Coupure « Les Paniquards » — restaurée sans filets latéraux (300 DPI)", "desc": "Blanchiment du papier, suppression des traits noirs latéraux et renforcement net des caractères."}, {"page": "p. 3 (optionnel)", "prio": 2, "dark_bg": true, "before": "apercus/avant_p003_portrait.jpg", "after": "images_retouchees/p003_portrait_maire_fond_harmonise_300dpi.jpg", "file": "images_retouchees/p003_portrait_maire_fond_harmonise_300dpi.jpg", "title": "Portrait de Mme le Maire — fond studio doux harmonisé (300 DPI)", "desc": "Proposition optionnelle : seul le fond blanc pur est remplacé par un dégradé bleu-gris studio harmonisé au bleu de la page (0 pixel modifié sur le visage, les cheveux ou l’écharpe), avec un fin filet blanc."}, {"page": "p. 45 (optionnel)", "prio": 2, "dark_bg": false, "before": "apercus/avant_p045_cassini.jpg", "after": "images_retouchees/p045_carte_cassini_repere_martignat_300dpi.jpg", "file": "images_retouchees/p045_carte_cassini_repere_martignat_300dpi.jpg", "title": "Carte de Cassini — variante avec repère discret sur Martignat (300 DPI)", "desc": "Proposition optionnelle : légère clarté rehaussée et discret cercle rouge autour de « Martignat » pour guider immédiatement l’œil du lecteur sur la feuille de 1766."}];
+const QUICK_WINS = [{"title": "« Á » (accent aigu fautif) → « À »", "find": "Á", "replace": "À", "count": "3 occurrences", "prio": 1, "time": "30 sec", "pages": "p. 7 (Á Martignat), p. 77 (Á l’époque), p. 79 (Á partir)", "tip": "Rechercher-Remplacer intégral sans aucun risque de faux positif !"}, {"title": "« ‘ » (apostrophe à l’envers) → « ’ »", "find": "‘", "replace": "’", "count": "4 occurrences", "prio": 1, "time": "30 sec", "pages": "p. 7 (L‘église), p. 32 (l‘Annonciation), p. 63 & 64 (Archives de l‘Ain)", "tip": "Rechercher-Remplacer intégral sans aucun risque."}, {"title": "« Evron » → « Évron »", "find": "Evron", "replace": "Évron", "count": "35 occurrences", "prio": 2, "time": "1 min", "pages": "p. 3, 4, 10 (×2), 14, 18, 27, 49 (×3), 50 (×6), 60 (×5), 62, 63, 77 (×2), 78, 92, 94, 101, 112 (×3), 117 (×2), 123 (+ EVRON → ÉVRON tableau p. 27)", "tip": "Cocher « Respecter la casse » dans Publisher et vérifier les titres p. 49 et 117."}, {"title": "« Emile » → « Émile »", "find": "Emile", "replace": "Émile", "count": "33 occurrences", "prio": 2, "time": "1 min", "pages": "p. 17, 47, 48 (×5), 81 (×2), 82 (×3), 83 (×9), 84 (×5), 85 (×4), 105, 140 (×2)", "tip": "Cocher « Respecter la casse » : 0 faux positif possible."}, {"title": "« A » en début de phrase → « À »", "find": "A ", "replace": "À ", "count": "19 occurrences", "prio": 2, "time": "2 min", "pages": "p. 4, 7 (×2), 8, 10, 19, 40, 44, 46, 63, 65, 67, 85, 86, 89 (×2), 116, 118, 123", "tip": "Remplacer au cas par cas (cocher « Respecter la casse » et « Mot entier ») pour ne pas toucher aux initiales."}, {"title": "Autres capitales accentuées courantes (E → É / A → Â)", "find": "Etienne / Etat / Eglises / Echo / Age / Agé", "replace": "Étienne / État / Églises / Écho / Âge / Âgé", "count": "22 occurrences", "prio": 2, "time": "2 min", "pages": "Etienne p. 35 (×3) ; Etat p. 16, 71 ; Eglises p. 16, 113 ; Echo p. 55, 91 (×2) ; Ecoles p. 93 ; Elu p. 17 ; Elie p. 34, 48 ; Etats-Unis / Electrique p. 52 ; Episode p. 122 ; Etymologie / Editions p. 140 ; Edition p. 142 ; Age p. 53 ; Agé p. 88", "tip": "Très visible en début de titre ou de paragraphe."}, {"title": "« ᵉ » Unicode (basculé en Arial) → « e » en exposant Publisher", "find": "ᵉ", "replace": "e (format Exposant)", "count": "10 occurrences", "prio": 2, "time": "2 min", "pages": "p. 10 (XVIIIᵉ), p. 30 (XVIIᵉ), p. 31 (XVIIᵉ), p. 33 (XIXᵉ, IIIᵉ), p. 42 (XVIIᵉ), p. 94 (XXᵉ ×2), p. 95 (XXIᵉ), p. 122 (XXᵉ)", "tip": "Élimine le changement de police Arial visible sur ces 10 siècles ; remplacer aussi les 5 « ʺ » (p. 11, 30, 40 ×2, 63) par « »."}, {"title": "15 points isolés orphelins « . »", "find": "Paragraphe contenant uniquement .", "replace": "(supprimer)", "count": "15 occurrences", "prio": 2, "time": "2 min", "pages": "p. 10, 11 (sur le folio !), 41, 77, 81 (×2), 90, 104, 105, 106, 107, 108, 109, 110, 117", "tip": "Souvent laissés en bas d’un bloc texte vide pour forcer un espace."}, {"title": "Doubles espaces «   » → simple espace «  » (optionnel)", "find": "  ", "replace": " ", "count": "104 occurrences", "prio": 3, "time": "1 min", "pages": "Réparties sur l’ensemble de l’ouvrage (attention : ne pas lancer sur p. 49/65/142 avant d’avoir déplacé les légendes manuelles !)", "tip": "À lancer de préférence en dernier, après avoir dégagé les légendes p. 49 et p. 142."}];
+const STORAGE_KEY = "martignat_relecture_status_v2";
+const AUTH_KEY = "martignat_relecture_auth_ok";
+
+let state = {
+  tab: "priority",
+  prio: 1, // OPEN ON P1 INDISPENSABLE BY DEFAULT!
+  cat: "ALL",
+  page: "ALL",
+  status: JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}")
+};
+
+const CAT_LABELS = {
+  Prepresse: "Prépresse STRATEC",
+  Maquette: "Maquette & Visuels",
+  Coquille: "Coquilles & Grammaire",
+  Coherence: "Cohérence & Titres",
+  Orthotypo: "Orthotypographie",
+  Style: "Style & Formulations"
+};
+
+async function sha256Hex(str) {
+  if (window.crypto && window.crypto.subtle) {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  // Fallback if opened over non-secure file:// where crypto.subtle may be unavailable
+  return str === "martignat2027" ? PW_HASH : "";
+}
+
+async function checkPw() {
+  const val = document.getElementById("pwInput").value.trim().toLowerCase();
+  const h = await sha256Hex(val);
+  if (h === PW_HASH) {
+    sessionStorage.setItem(AUTH_KEY, "1");
+    document.getElementById("authGate").classList.add("hidden");
+  } else {
+    document.getElementById("pwErr").textContent = "Code incorrect. Veuillez réessayer.";
+  }
+}
+
+function openLightbox(src, cap) {
+  document.getElementById("lbImg").src = src;
+  document.getElementById("lbCap").textContent = cap || "";
+  document.getElementById("lightbox").classList.remove("hidden");
+}
+function closeLightbox() {
+  document.getElementById("lightbox").classList.add("hidden");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+
+function init() {
+  if (sessionStorage.getItem(AUTH_KEY) === "1") {
+    document.getElementById("authGate").classList.add("hidden");
+  } else {
+    setTimeout(() => document.getElementById("pwInput").focus(), 100);
+  }
+
+  const pages = [...new Set(ITEMS.map(i => i.p))].sort((a,b) => a - b);
+  const sel = document.getElementById("pageJump");
+  pages.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = String(p);
+    opt.textContent = p === 0 ? "Transversal (tout le livre)" : `Page ${p} — ${ITEMS.find(i=>i.p===p).chapter}`;
+    sel.appendChild(opt);
+  });
+  renderQuickWins();
+  renderGallery();
+  updateProgress();
+  render();
+}
+
+function saveStatus() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state.status));
+  updateProgress();
+}
+
+function setItemStatus(id, st) {
+  if (st === "todo") delete state.status[id];
+  else state.status[id] = st;
+  saveStatus();
+  render();
+}
+
+function updateProgress() {
+  const p1Items = ITEMS.filter(i => i.prio === 1);
+  const done = p1Items.filter(i => state.status[i.id] === "done" || state.status[i.id] === "skip").length;
+  const pct = p1Items.length ? Math.round((done / p1Items.length) * 100) : 0;
+  document.getElementById("progText").textContent = `${done} / ${p1Items.length}`;
+  document.getElementById("progFill").style.width = `${pct}%`;
+}
+
+function switchTab(tab) {
+  state.tab = tab;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  const isList = (tab === "priority" || tab === "pages");
+  document.getElementById("filterToolbar").classList.toggle("hidden", !isList);
+  document.getElementById("listContainer").classList.toggle("hidden", !isList);
+  document.getElementById("quickwinsSection").classList.toggle("hidden", tab !== "quickwins");
+  document.getElementById("gallerySection").classList.toggle("hidden", tab !== "gallery");
+  document.getElementById("stratecSection").classList.toggle("hidden", tab !== "stratec");
+  if (isList) render();
+}
+
+function quickFilterPrio(p) {
+  if (state.tab !== "priority" && state.tab !== "pages") switchTab("priority");
+  setPrio(p);
+}
+
+function setPrio(p) {
+  state.prio = p;
+  document.querySelectorAll("#prioFilters .pill").forEach(b => b.classList.toggle("active", Number(b.dataset.prio) === p));
+  render();
+}
+
+function setCat(c) {
+  state.cat = c;
+  document.querySelectorAll("#catFilters .pill").forEach(b => b.classList.toggle("active", b.dataset.cat === c));
+  render();
+}
+
+function setExactPage(val) {
+  state.page = val;
+  // If user selects a specific page that has no P1 item while P1 filter is active, switch to All priorities automatically!
+  if (val !== "ALL" && state.prio !== 0) {
+    const hasMatch = ITEMS.some(i => String(i.p) === val && i.prio === state.prio);
+    if (!hasMatch) setPrio(0);
+  }
+  render();
+}
+
+function toggleEditorMode() {
+  document.body.classList.toggle("editor-mode", document.getElementById("editorModeToggle").checked);
+}
+
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+function filteredItems() {
+  const q = document.getElementById("searchInput").value.trim().toLowerCase();
+  const stFilter = document.getElementById("statusFilter").value;
+  return ITEMS.filter(it => {
+    if (state.prio && it.prio !== state.prio) return false;
+    if (state.cat !== "ALL" && it.cat !== state.cat) return false;
+    if (state.page !== "ALL" && String(it.p) !== state.page) return false;
+    const st = state.status[it.id] || "todo";
+    if (stFilter !== "ALL" && st !== stFilter) return false;
+    if (q) {
+      const hay = `${it.p} p.${it.p} page ${it.p} ${it.chapter} ${it.title} ${it.before} ${it.after} ${it.note} ${CAT_LABELS[it.cat]}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function cardHTML(it) {
+  const st = state.status[it.id] || "todo";
+  const pLabel = it.p === 0 ? "Transversal" : `p. ${it.p}`;
+  const prioMap = {
+    1: ["tag-p1", "🔴 P1 Indispensable"],
+    2: ["tag-p2", "🟠 P2 Recommandé"],
+    3: ["tag-p3", "🟢 P3 Optionnel"]
+  };
+  const [pCls, pTxt] = prioMap[it.prio];
+
+  const cropHTML = it.crop
+    ? `<div class="crop-box">
+         <img src="${esc(it.crop)}" alt="${esc(it.crop_cap)}" loading="lazy" onclick="openLightbox('${esc(it.crop)}','${esc(pLabel + ' — ' + it.crop_cap)}')">
+         <div class="crop-cap">🔍 ${esc(it.crop_cap)} (cliquer pour agrandir)</div>
+       </div>`
+    : "";
+
+  const linksHTML = it.img
+    ? `<div class="card-links">
+         <a class="img-chip" href="${esc(it.img)}" download>⬇️ Télécharger l’image retouchée (300 DPI)</a>
+         <button class="img-chip" onclick="switchTab('gallery')">🖼️ Comparer Avant / Après</button>
+       </div>`
+    : "";
+
+  return `
+    <article class="card prio-${it.prio} status-${st}">
+      <div class="card-top">
+        <div class="card-meta">
+          <span class="tag tag-page">${pLabel}</span>
+          <span class="tag ${pCls}">${pTxt}</span>
+          <span class="tag tag-cat">${esc(CAT_LABELS[it.cat] || it.cat)}</span>
+          <span class="tag tag-chap">${esc(it.chapter)}</span>
+          <span class="tag tag-src">${esc(it.src)}</span>
+        </div>
+        <div class="status-btns">
+          <button class="st-btn ${st==='todo'?'active-todo':''}" onclick="setItemStatus('${it.id}','todo')">À voir</button>
+          <button class="st-btn ${st==='done'?'active-done':''}" onclick="setItemStatus('${it.id}','done')">✓ Corrigé</button>
+          <button class="st-btn ${st==='skip'?'active-skip':''}" onclick="setItemStatus('${it.id}','skip')">— On laisse</button>
+        </div>
+      </div>
+      <div class="card-title">${esc(it.title)}</div>
+      <div class="diff-grid">
+        <div class="diff-box diff-before">
+          <span class="diff-label">Constat actuel</span>
+          ${esc(it.before)}
+        </div>
+        <div class="diff-box diff-after">
+          <span class="diff-label">Suggestion</span>
+          ${esc(it.after)}
+        </div>
+      </div>
+      ${it.note ? `<div class="card-note">💡 ${esc(it.note)}</div>` : ""}
+      ${cropHTML}
+      ${linksHTML}
+    </article>
+  `;
+}
+
+function render() {
+  const list = filteredItems();
+  const box = document.getElementById("listContainer");
+  if (!list.length) {
+    box.innerHTML = `<div class="empty">Aucun élément ne correspond aux filtres sélectionnés.<br><br><button class="action-btn" onclick="setPrio(0);setCat('ALL');setExactPage('ALL');document.getElementById('searchInput').value='';">Réinitialiser les filtres</button></div>`;
+    return;
+  }
+
+  let htmlOut = "";
+  if (state.tab === "priority") {
+    const groups = [
+      [1, "p1", "🔴 Priorité 1 — Indispensable (prépresse STRATEC & coquilles majeures)"],
+      [2, "p2", "🟠 Priorité 2 — Recommandé (confort de reliure, grammaire & cohérence)"],
+      [3, "p3", "🟢 Priorité 3 — Optionnel / Finitions (peut être laissé en l’état)"]
+    ];
+    groups.forEach(([pr, cls, title]) => {
+      const sub = list.filter(i => i.prio === pr).sort((a,b) => a.p - b.p);
+      if (!sub.length) return;
+      htmlOut += `<div class="group-header ${cls}"><span>${title}</span><span>${sub.length} élément${sub.length>1?'s':''}</span></div>`;
+      htmlOut += sub.map(cardHTML).join("");
+    });
+    if (state.prio === 1) {
+      htmlOut += `
+        <div class="next-banner">
+          <span><strong>Vous avez fait le tour des indispensables !</strong> Si vous disposez encore d’un peu de temps, vous pouvez consulter les pistes recommandées (P2) ou les gains rapides en 10 min.</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="action-btn" onclick="switchTab('quickwins')">⚡ Voir les Gains rapides</button>
+            <button class="action-btn" onclick="setPrio(2)">🟠 Voir Priorité 2 (68)</button>
+          </div>
+        </div>`;
+    }
+  } else {
+    const byPage = new Map();
+    list.slice().sort((a,b) => a.p - b.p || a.prio - b.prio).forEach(it => {
+      if (!byPage.has(it.p)) byPage.set(it.p, []);
+      byPage.get(it.p).push(it);
+    });
+    byPage.forEach((arr, p) => {
+      const hdr = p === 0 ? "Points transversaux (tout l’ouvrage)" : `Page ${p} — ${arr[0].chapter}`;
+      htmlOut += `<div class="group-header page-hdr"><span>${esc(hdr)}</span><span>${arr.length} point${arr.length>1?'s':''}</span></div>`;
+      htmlOut += arr.map(cardHTML).join("");
+    });
+  }
+  box.innerHTML = htmlOut;
+}
+
+function copyText(txt, btn) {
+  navigator.clipboard.writeText(txt).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "✓ Copié !";
+    setTimeout(() => btn.textContent = old, 1200);
+  });
+}
+
+function renderQuickWins() {
+  const box = document.getElementById("qwContainer");
+  box.innerHTML = QUICK_WINS.map(q => {
+    const pCls = q.prio === 1 ? "tag-p1" : (q.prio === 2 ? "tag-p2" : "tag-p3");
+    const pTxt = q.prio === 1 ? "🔴 P1" : (q.prio === 2 ? "🟠 P2" : "🟢 P3");
+    const canCopy = q.find.length <= 12 && q.replace.length <= 12;
+    return `
+      <div class="qw-card">
+        <div class="qw-top">
+          <strong>${esc(q.title)}</strong>
+          <div class="card-meta">
+            <span class="tag ${pCls}">${pTxt}</span>
+            <span class="tag tag-cat">${esc(q.count)}</span>
+            <span class="tag tag-chap">⏱️ ${esc(q.time)}</span>
+          </div>
+        </div>
+        <div class="qw-pair">
+          <span style="font-size:0.82rem;color:var(--muted);">Rechercher :</span>
+          <span class="code-pill">${esc(q.find)}</span>
+          ${canCopy ? `<button class="copy-btn" onclick="copyText('${esc(q.find)}', this)">Copier</button>` : ""}
+          <span style="font-size:0.82rem;color:var(--muted);margin-left:8px;">Remplacer par :</span>
+          <span class="code-pill" style="background:#eef9f2;border-color:#bfe3cf;">${esc(q.replace)}</span>
+          ${canCopy ? `<button class="copy-btn" onclick="copyText('${esc(q.replace)}', this)">Copier</button>` : ""}
+        </div>
+        <div style="font-size:0.84rem;margin-top:6px;"><strong>Pages concernées :</strong> ${esc(q.pages)}</div>
+        <div class="card-note">💡 ${esc(q.tip)}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderGallery() {
+  const box = document.getElementById("galleryList");
+  box.innerHTML = GALLERY.map(g => `
+    <article class="ba-card">
+      <div class="ba-head">
+        <div>
+          <div class="card-meta" style="margin-bottom:5px;">
+            <span class="tag tag-page">${esc(g.page)}</span>
+            <span class="tag ${g.prio===1?'tag-p1':'tag-p2'}">${g.prio===1?'🔴 Priorité 1':'🟠 Optionnel / P2'}</span>
+          </div>
+          <h3>${esc(g.title)}</h3>
+        </div>
+        <a class="dl-btn" href="${esc(g.file)}" download>⬇️ Télécharger (300 DPI)</a>
+      </div>
+      <p style="margin:0 0 8px;font-size:0.89rem;color:var(--muted);">${esc(g.desc)}</p>
+      <div class="ba-grid">
+        <div class="ba-pane before">
+          <div class="ba-pane-hdr">Avant — dans votre PDF actuel</div>
+          <div class="ba-img-wrap">
+            <img src="${esc(g.before)}" alt="Avant — ${esc(g.title)}" loading="lazy" onclick="openLightbox('${esc(g.before)}','AVANT — ${esc(g.title)}')">
+          </div>
+        </div>
+        <div class="ba-pane after">
+          <div class="ba-pane-hdr">Après — retouché (300 DPI)</div>
+          <div class="ba-img-wrap ${g.dark_bg ? 'dark' : ''}">
+            <img src="${esc(g.after)}" alt="Après — ${esc(g.title)}" loading="lazy" onclick="openLightbox('${esc(g.after)}','APRÈS (300 DPI) — ${esc(g.title)}')">
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function exportJSON() {
+  const payload = JSON.stringify({ updatedAt: new Date().toISOString(), status: state.status }, null, 2);
+  const blob = new Blob([payload], {type: "application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "avancement_relecture_martignat.json"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importJSON(evt) {
+  const file = evt.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const parsed = JSON.parse(e.target.result);
+      state.status = parsed.status || parsed;
+      saveStatus();
+      render();
+      alert("Avancement chargé avec succès !");
+    } catch {
+      alert("Fichier JSON invalide.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function exportCSV() {
+  const sep = ";";
+  const rows = [["ID","Priorite","Page","Chapitre","Categorie","Statut","Titre","Constat","Suggestion","Note"]];
+  ITEMS.forEach(it => {
+    const st = state.status[it.id] || "todo";
+    rows.push([
+      it.id, `P${it.prio}`, it.p === 0 ? "Global" : it.p, it.chapter, CAT_LABELS[it.cat] || it.cat,
+      st === "done" ? "Corrige" : (st === "skip" ? "On laisse" : "A voir"),
+      it.title, it.before, it.after, it.note
+    ].map(v => `"${String(v||"").replace(/"/g,'""')}"`));
+  });
+  const blob = new Blob(["﻿" + rows.map(r => r.join(sep)).join("
+")], {type: "text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = "suivi_relecture_martignat.csv"; a.click();
+  URL.revokeObjectURL(url);
+}
+
+init();
+</script>
+</body>
+</html>
